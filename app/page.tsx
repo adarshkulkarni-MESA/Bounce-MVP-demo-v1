@@ -1,0 +1,136 @@
+import { getFleetModel, getOverviewStats, getBatchTable, getHubStats, inr, lakh } from "@/lib/queries";
+import { Card, CardTitle, Kpi, Columns, HBars, Insight, Ring, GateBadge, GradeBadge } from "@/components/ui";
+import { HeroScooter, Skyline } from "@/components/Hero";
+import { ANCHORS, type Hot } from "@/lib/anchors";
+import { SweepLink } from "@/components/Transition";
+import { RENT_INR_PER_DAY } from "@/lib/catalog";
+import { ROADSIDE_COST_INR } from "@/lib/predict";
+import Link from "next/link";
+
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [fm, ov, batches, hubs] = await Promise.all([getFleetModel(), getOverviewStats(), getBatchTable(), getHubStats()]);
+  const M = fm.models;
+  const n = M.length;
+  const gate = (g: string) => M.filter((m) => m.gate === g).length;
+  const down = M.filter((m) => ["in_service", "awaiting_parts"].includes(m.s.status)).length;
+  const avgHealth = Math.round(M.reduce((a, m) => a + m.health, 0) / n);
+  const bbRate = ov.ev.n ? (ov.bb / ov.ev.n) * 100 : 0;
+  const repeatRate = ov.ev.corrective ? (ov.ev.repeats / ov.ev.corrective) * 100 : 0;
+  const ftfr = 100 - bbRate;
+  const pAnySum = M.reduce((a, m) => a + m.pAny, 0);
+  const skipped = ov.ev.n ? (ov.ev.skipped / ov.ev.n) * 100 : 0;
+
+  // hero scooter = the highest-risk scooter on the fleet
+  const star = [...M].sort((a, b) => a.health - b.health)[0];
+  const hot: Hot[] = star.risks.slice(0, 4).map((r) => ({ key: r.code, label: r.name, value: `${Math.round(r.p14 * 100)}% · 14d`, tone: r.p14 >= 0.45 ? "bad" : r.p14 >= 0.25 ? "warn" : "good", x: ANCHORS[r.category][0], y: ANCHORS[r.category][1] }));
+  hot.push({ key: "bat", label: "Battery SOH", value: `${star.s.battery_soh}%`, tone: star.s.battery_soh < 80 ? "warn" : "good", x: ANCHORS.Battery[0] - 30, y: ANCHORS.Battery[1] + 10 });
+
+  const hotBatches = batches.filter((b) => b.mult >= 1.8 && b.live > 0).slice(0, 3);
+  const pastBatches = batches.filter((b) => b.mult >= 1.8 && b.live === 0).slice(0, 2);
+  const topBatch = hotBatches[0];
+  const weekly = ov.weekly.filter((w) => w.events > 25);
+  const lemons = M.filter((m) => m.lemon);
+  const reworkCostPerEvent = 0.75 * RENT_INR_PER_DAY * 0.7 + 300;
+  const worst = [...M].sort((a, b) => a.health - b.health).slice(0, 6);
+
+  return (
+    <div>
+      {/* HERO */}
+      <section className="glass relative mb-6 overflow-hidden px-6 pb-10 pt-8 lg:px-10">
+        <div className="grid-bg absolute inset-0 opacity-50" />
+        <Skyline />
+        <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
+          <div className="rise">
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-lime"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />Live · 200 scooters · 5 hubs</div>
+            <h1 className="text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-[3.5rem]">Every scooter.<br />Every part.<br /><span className="text-lime text-glow">Every fix — remembered.</span></h1>
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#b5c0cf]">One lifetime <b className="text-white">health card</b> per scooter, filled by an <b className="text-white">AI service-log agent</b> straight from the mechanic’s note, so the next breakdown is predicted — not discovered by the rider.</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <SweepLink href="/service" label="Service Desk" className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110">Log a service with the agent →</SweepLink>
+              <SweepLink href={`/scooters/${star.s.id}`} label="Health Card" className="rounded-full border border-line px-5 py-2.5 text-sm text-white transition hover:border-lime/50">Open the riskiest scooter ({star.s.id})</SweepLink>
+            </div>
+          </div>
+          <div className="relative pb-6">
+            <HeroScooter hot={hot} />
+            <div className="mt-2 text-center text-[11px] text-mute">Live hotspots on <b className="text-[#dfe7f2]">{star.s.id}</b> · {star.s.reg_no} · {star.s.hub_name} · health <b className="num text-white">{star.health}</b></div>
+          </div>
+        </div>
+      </section>
+
+      {/* KPI STRIP */}
+      <section className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
+        <Kpi label="Fleet health" value={<>{avgHealth}<span className="text-base text-mute">/100</span></>} sub={`${M.filter((m) => m.grade === "A" || m.grade === "B").length} scooters grade A/B`} tone={avgHealth >= 75 ? "good" : "warn"} />
+        <Kpi label="Ready to rent" value={`${gate("READY")}`} sub={`${gate("CHECK")} need check · ${gate("HOLD")} on HOLD`} tone="good" delay={60} />
+        <Kpi label="In workshop now" value={`${down}`} sub={`${inr(down * RENT_INR_PER_DAY)}/day rent not earning`} tone="warn" delay={120} />
+        <Kpi label="Bounce-back rate" value={`${bbRate.toFixed(1)}%`} sub="serviced scooters back with a complaint ≤72h (90d)" tone={bbRate > 6 ? "bad" : "warn"} delay={180} />
+        <Kpi label="First-time-fix" value={`${ftfr.toFixed(1)}%`} sub={`repeat-repair share ${repeatRate.toFixed(1)}% of corrective`} tone={ftfr > 93 ? "good" : "warn"} delay={240} />
+        <Kpi label="Likely roadside fails 14d" value={`${Math.round(pAnySum)}`} sub={`≈ ${lakh(pAnySum * ROADSIDE_COST_INR)} exposure if no action`} tone="bad" delay={300} />
+      </section>
+
+      <section className="mb-6 grid gap-4 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardTitle hint="last 26 weeks">Bounce-back trend: services followed by a rider complaint within 72h</CardTitle>
+          <Columns data={weekly.map((w) => ({ label: w.wk.slice(5), v: w.events, l: w.bb * 6 }))} height={170} color="rgba(61,224,255,.55)" line="#c8ff2e" />
+          <div className="mt-2 flex gap-5 text-[11px] text-mute"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-cyan/60" />services / week</span><span><i className="mr-1.5 inline-block h-[2px] w-4 bg-lime align-middle" />bounce-backs (×6 for scale)</span></div>
+        </Card>
+        <Card>
+          <CardTitle hint="AI-generated from the data">Agent briefing</CardTitle>
+          <div className="space-y-2.5">
+            {topBatch && <Insight tone="bad" title={`Batch ${topBatch.batch} (${topBatch.part}) is failing ${topBatch.mult.toFixed(1)}× faster`}>{topBatch.live} scooters carry it today · {topBatch.fails} of {topBatch.n} early units already failed. Recheck at next PM; raise supplier claim ({topBatch.part}).</Insight>}
+            <Insight tone="warn" title={`${skipped.toFixed(0)}% of services skipped the test ride`}>Skipped test rides drive a disproportionate share of bounce-backs. Make the ride a release-gate, not a checkbox.</Insight>
+            <Insight tone="info" title={`${lemons.length} scooters on the lemon watchlist`}>3+ repeat repairs in 90 days or repeated electronics swaps. Decide: root-cause, refurbish or retire.</Insight>
+            {pastBatches[0] && <Insight tone="good" title={`History pays: ${pastBatches[0].batch} was traced`}>Past batch with {pastBatches[0].mult.toFixed(1)}× early failures is now out of the field. Claim potential is on the Parts tab.</Insight>}
+          </div>
+        </Card>
+      </section>
+
+      <section className="mb-6 grid gap-4 lg:grid-cols-3">
+        <Card>
+          <CardTitle hint="90 days">Where the workshop time goes</CardTitle>
+          <HBars rows={ov.cats.slice(0, 7).map((c) => ({ label: c.category, v: c.n, sub: lakh(Number(c.cost)) }))} />
+        </Card>
+        <Card>
+          <CardTitle hint="health · gate">Riskiest scooters right now</CardTitle>
+          <div className="space-y-2">
+            {worst.map((m) => (
+              <Link key={m.s.id} href={`/scooters/${m.s.id}`} className="flex items-center gap-3 rounded-xl border border-line px-3 py-2 transition hover:border-lime/40">
+                <Ring value={m.health} size={38} stroke={4} />
+                <div className="min-w-0 flex-1"><div className="truncate text-[13px]">{m.s.id} · {m.s.reg_no}</div><div className="truncate text-[11px] text-mute">{m.risks[0].name} {Math.round(m.risks[0].p14 * 100)}% · {m.s.hub_name}</div></div>
+                <GateBadge g={m.gate} />
+              </Link>
+            ))}
+          </div>
+        </Card>
+        <Card>
+          <CardTitle hint="what a bounce-back costs">The money in “fix it once”</CardTitle>
+          <div className="space-y-3 text-[13px]">
+            <Row k="Bounce-backs / 90d" v={`${ov.bb}`} />
+            <Row k="Cost per bounce-back (downtime + rework)" v={inr(reworkCostPerEvent)} />
+            <Row k="90-day leakage in this 200-bike demo" v={inr(ov.bb * reworkCostPerEvent)} />
+            <Row k="Scaled to 15,000 scooters / yr" v={lakh((ov.bb * reworkCostPerEvent * 4 * 15000) / n)} strong />
+            <p className="pt-1 text-[11.5px] leading-relaxed text-mute">Illustrative: 0.75 workshop day × ₹{RENT_INR_PER_DAY}/day × 70% contribution + ₹300 rework. See Strategy tab for the full model and assumptions.</p>
+          </div>
+        </Card>
+      </section>
+
+      <section className="mb-2">
+        <CardTitle hint="open a hub">Hub pulse</CardTitle>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+          {hubs.map((h) => (
+            <Link key={h.id} href="/ops" className="glass glass-hover block p-4">
+              <div className="text-[13px] font-medium">{h.name}</div>
+              <div className="text-[11px] text-mute">{h.city} · {h.scooters} scooters</div>
+              <div className="mt-3 flex items-center gap-3"><Ring value={h.avgHealth} size={52} stroke={5} /><div className="text-[11.5px] text-mute"><div><b className="text-white">{h.down}</b> in workshop</div><div><b className="text-white">{h.hold}</b> on hold · <b className="text-white">{h.check}</b> check</div></div></div>
+              <div className="mt-3 text-[11px] text-mute">bounce-back {h.events ? ((h.bb / h.events) * 100).toFixed(1) : "0"}%</div>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}
+
+function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
+  return <div className={`flex items-baseline justify-between gap-3 border-b border-line pb-2 ${strong ? "text-lime" : ""}`}><span className="text-mute">{k}</span><span className={`num ${strong ? "text-xl font-semibold" : "font-medium"}`}>{v}</span></div>;
+}
