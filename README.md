@@ -50,3 +50,6 @@ flags for repeat repair, recently replaced part, risky batch, missing test ride,
 - Photo capture is a UI placeholder; videos are replaced by live SVG animation (drop real clips in `public/`).
 
 See [`docs/ANALYSIS.md`](docs/ANALYSIS.md) for the case analysis, top-5 ideas and the verdict on the health-card idea.
+
+## Deploy (Vercel)
+Import the repo, set `DATABASE_URL` (Neon pooled string) for Production + Preview, deploy. Region is pinned to `sin1` in `vercel.json` to sit next to the Neon database.
