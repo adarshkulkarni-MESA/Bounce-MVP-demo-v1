@@ -38,7 +38,7 @@ export function HeroScooter({ hot }: { hot: Hot[] }) {
   return (
     <div
       ref={ref}
-      className="relative mx-auto w-full max-w-[720px] [perspective:1100px]"
+      className="relative mx-auto w-full max-w-[560px] [perspective:1100px]"
       onMouseMove={(e) => { const b = ref.current!.getBoundingClientRect(); mx.set(((e.clientX - b.left) / b.width) * 2 - 1); my.set(((e.clientY - b.top) / b.height) * 2 - 1); }}
       onMouseLeave={() => { mx.set(0); my.set(0); }}
     >
@@ -49,10 +49,10 @@ export function HeroScooter({ hot }: { hot: Hot[] }) {
         style={{ rotateX: rx, rotateY: ry }}
         className="relative"
       >
-        <div className="bx-bob"><Scooter className="w-full drop-shadow-[0_30px_50px_rgba(200,255,46,0.18)]" /></div>
+        <div className="bx-bob"><Scooter className="h-auto w-full drop-shadow-[0_30px_60px_rgba(250,204,21,0.22)]" /></div>
         <div className="absolute inset-0">
           {hot.map((h, i) => (
-            <div key={h.key} className="absolute" style={{ left: `${(h.x / 700) * 100}%`, top: `${(h.y / 360) * 100}%` }}>
+            <div key={h.key} className="absolute" style={{ left: `${(h.x / 1062) * 100}%`, top: `${(h.y / 886) * 100}%` }}>
               <span className="absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full" style={{ background: TONE[h.tone] }} />
               <span className="bx-ping absolute -left-1.5 -top-1.5 h-3 w-3 rounded-full" style={{ background: TONE[h.tone] }} />
               <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9 + i * 0.12 }}

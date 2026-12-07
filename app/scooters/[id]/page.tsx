@@ -55,7 +55,7 @@ export default async function ScooterCard({ params }: { params: Promise<{ id: st
             <h1 className="mt-3 text-4xl font-semibold tracking-tight">{s.id} <span className="text-mute">·</span> {s.reg_no}</h1>
             <div className="mt-1 text-sm text-mute">{s.model} · VIN {s.vin} · commissioned {fmtDate(s.commissioned_on)} ({m.ageDays} days)</div>
             <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] sm:grid-cols-3">
-              <Fact k="Hub" v={s.hub_name} /><Fact k="Rider" v={s.rider_name ? `${s.rider_name} · ${s.platform}` : "unassigned"} /><Fact k="Odometer" v={`${s.odometer_km.toLocaleString("en-IN")} km`} />
+              <Fact k="City · Area" v={`${s.city} · ${s.area}`} /><Fact k="Hub" v={s.hub_name} /><Fact k="Rider" v={s.rider_name ? `${s.rider_name} · ${s.platform}` : "unassigned"} /><Fact k="Odometer" v={`${s.odometer_km.toLocaleString("en-IN")} km`} />
               <Fact k="Battery SOH" v={`${s.battery_soh}% · ${s.battery_cycles} cycles`} /><Fact k="Last service" v={s.last_service_at ? ago(s.last_service_at, fm.now) : "—"} /><Fact k="Lifetime service spend" v={`₹${totalCost.toLocaleString("en-IN")}`} />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">

@@ -37,16 +37,20 @@ const at = (day: Date, hourLocal: number) => new Date(day.getTime() + (hourLocal
 
 // ---------- Reference data ----------
 const HUBS = [
-  { id: "H-KRM", name: "Koramangala Hub", city: "Bengaluru", bays: 14, n: 62 },
-  { id: "H-WHF", name: "Whitefield Hub", city: "Bengaluru", bays: 10, n: 44 },
-  { id: "H-YLK", name: "Yelahanka Hub", city: "Bengaluru", bays: 8, n: 30 },
-  { id: "H-GCH", name: "Gachibowli Hub", city: "Hyderabad", bays: 8, n: 36 },
-  { id: "H-GGN", name: "Sector 18 Hub", city: "Gurugram", bays: 8, n: 28 },
+  { id: "H-KRM", name: "Koramangala Hub", city: "Bengaluru", areas: ["Koramangala", "HSR Layout", "BTM Layout", "Jayanagar", "Indiranagar"], bays: 14, n: 40 },
+  { id: "H-WHF", name: "Whitefield Hub", city: "Bengaluru", areas: ["Whitefield", "Marathahalli", "KR Puram", "Brookefield"], bays: 10, n: 28 },
+  { id: "H-YLK", name: "Yelahanka Hub", city: "Bengaluru", areas: ["Yelahanka", "Hebbal", "Jakkur", "Devanahalli"], bays: 8, n: 18 },
+  { id: "H-AND", name: "Andheri Hub", city: "Mumbai", areas: ["Andheri East", "Andheri West", "Goregaon", "Jogeshwari"], bays: 10, n: 24 },
+  { id: "H-POW", name: "Powai Hub", city: "Mumbai", areas: ["Powai", "Kurla", "Ghatkopar", "Vikhroli"], bays: 8, n: 16 },
+  { id: "H-GCH", name: "Gachibowli Hub", city: "Hyderabad", areas: ["Gachibowli", "Financial District", "Nanakramguda", "Kondapur"], bays: 8, n: 22 },
+  { id: "H-MDP", name: "Madhapur Hub", city: "Hyderabad", areas: ["Madhapur", "HITEC City", "Kukatpally", "Miyapur"], bays: 8, n: 14 },
+  { id: "H-SKT", name: "Saket Hub", city: "Delhi", areas: ["Saket", "Malviya Nagar", "Hauz Khas", "Lajpat Nagar"], bays: 8, n: 22 },
+  { id: "H-DWK", name: "Dwarka Hub", city: "Delhi", areas: ["Dwarka", "Janakpuri", "Uttam Nagar", "Vikaspuri"], bays: 8, n: 16 },
 ];
-const REG_PREFIX: Record<string, string> = { Bengaluru: "KA 01 EV", Hyderabad: "TS 09 EV", Gurugram: "HR 26 EV" };
+const REG_PREFIX: Record<string, string> = { Bengaluru: "KA 01 EV", Mumbai: "MH 02 EV", Hyderabad: "TS 09 EV", Delhi: "DL 1S EV" };
 
-const FIRST = ["Ravi", "Manjunath", "Imran", "Suresh", "Karthik", "Anil", "Vijay", "Prakash", "Mohan", "Sanjay", "Arjun", "Naveen", "Rahul", "Deepak", "Irfan", "Lokesh", "Harish", "Faizal", "Ganesh", "Santosh", "Kiran", "Rakesh", "Tarun", "Yusuf", "Mahesh", "Bharat", "Pavan", "Sachin", "Nitin", "Ajay"];
-const LAST = ["Kumar", "Gowda", "Sheikh", "Reddy", "Naik", "Yadav", "Singh", "Patil", "Khan", "Rao", "Sharma", "Das", "Shetty", "Bhat", "Chauhan", "Verma", "Nair", "Hegde"];
+const FIRST = ["Ravi", "Manjunath", "Imran", "Suresh", "Karthik", "Anil", "Vijay", "Prakash", "Mohan", "Sanjay", "Arjun", "Naveen", "Rahul", "Deepak", "Irfan", "Lokesh", "Harish", "Faizal", "Ganesh", "Santosh", "Omkar", "Sandeep", "Venkat", "Mukesh", "Aamir", "Kiran", "Rakesh", "Tarun", "Yusuf", "Mahesh", "Bharat", "Pavan", "Sachin", "Nitin", "Ajay"];
+const LAST = ["Kumar", "Gowda", "Sheikh", "Reddy", "Naik", "Yadav", "Singh", "Patil", "Khan", "Rao", "Sharma", "Das", "Shetty", "Bhat", "Chauhan", "Verma", "Nair", "Hegde", "Jadhav", "Shinde", "Pawar", "Goud", "Mishra", "Gupta"];
 const PLATFORMS = ["Swiggy", "Zomato", "Zepto", "Blinkit", "Uber", "Rapido"];
 const usedNames = new Set<string>();
 function person() {
@@ -127,6 +131,7 @@ function simulateScooter(hub: (typeof HUBS)[number]) {
   const commissioned = new Date(TODAY.getTime() - ageDays * DAY);
   const model = chance(0.7) ? "Infinity E1" : "Infinity E1 Gen-2";
   const reg = `${REG_PREFIX[hub.city]} ${pad(1000 + Math.floor(rnd() * 8999), 4)}`;
+  const area = pick(hub.areas);
   const vin = "BNC" + Array.from({ length: 14 }, () => "0123456789ABCDEFGHJKLMNPRSTUVWXYZ"[Math.floor(rnd() * 33)]).join("");
   const hubMechs = mechOf(hub.id);
   const kmFactor = 0.8 + rnd() * 0.45; // heavy vs light riders
@@ -266,7 +271,7 @@ function simulateScooter(hub: (typeof HUBS)[number]) {
   const lastSvc = eventRows.filter((e) => e[1] === id && e[6] !== "Commissioning" && e[6] !== undefined).map((e) => e[2] as string).sort().pop() ?? iso(commissioned);
   const lastSvcOdo = Math.max(0, odo - sincePm);
   const riderId = status === "ready" ? null : `R-${pad(idN, 4)}`;
-  scootersRows.push([id, reg, vin, model, hub.id, riderId, commissioned.toISOString().slice(0, 10), odo, status, Math.round(soh * 10) / 10, cycles, lastSvc, lastSvcOdo]);
+  scootersRows.push([id, reg, vin, model, hub.id, riderId, commissioned.toISOString().slice(0, 10), odo, status, Math.round(soh * 10) / 10, cycles, lastSvc, lastSvcOdo, area]);
   if (riderId) {
     const tier = chance(0.3) ? "new" : chance(0.5) ? "regular" : "loyal";
     riderRows.push([riderId, person(), pick(PLATFORMS), new Date(TODAY.getTime() - Math.floor(10 + rnd() * 400) * DAY).toISOString().slice(0, 10), tier]);
@@ -290,12 +295,12 @@ async function bulk(table: string, cols: string[], rows: Row[], chunk = 400) {
 (async () => {
   const ddl = readFileSync(new URL("./schema.sql", import.meta.url), "utf8");
   for (const stmt of ddl.split(/;\s*\n/).map((s) => s.trim()).filter(Boolean)) await sql.query(stmt);
-  await bulk("meta", ["key", "value"], [["demo_now", NOW.toISOString()], ["seed_version", "1"]]);
-  await bulk("hubs", ["id", "name", "city", "bays"], HUBS.map((h) => [h.id, h.name, h.city, h.bays]));
+  await bulk("meta", ["key", "value"], [["demo_now", NOW.toISOString()], ["seed_version", "2"]]);
+  await bulk("hubs", ["id", "name", "city", "bays", "areas"], HUBS.map((h) => [h.id, h.name, h.city, h.bays, h.areas.join(", ")]));
   await bulk("mechanics", ["id", "name", "role", "hub_id", "joined_on"], mechanics.map((m) => [m.id, m.name, m.role, m.hub, m.joined.toISOString().slice(0, 10)]));
   await bulk("riders", ["id", "name", "platform", "joined_on", "tier"], riderRows);
   await bulk("parts_catalog", ["code", "name", "category", "unit_cost", "life_km", "weibull_k", "supplier"], PARTS.map((p) => [p.code, p.name, p.category, p.cost, p.lifeKm, p.k, p.supplier]));
-  await bulk("scooters", ["id", "reg_no", "vin", "model", "hub_id", "rider_id", "commissioned_on", "odometer_km", "status", "battery_soh", "battery_cycles", "last_service_at", "km_at_last_service"], scootersRows);
+  await bulk("scooters", ["id", "reg_no", "vin", "model", "hub_id", "rider_id", "commissioned_on", "odometer_km", "status", "battery_soh", "battery_cycles", "last_service_at", "km_at_last_service", "area"], scootersRows);
   await bulk("service_events", ["id", "scooter_id", "performed_at", "hub_id", "mechanic_id", "signed_off_by", "kind", "category", "symptom", "diagnosis", "action", "labor_min", "cost_inr", "odometer_km", "outcome", "test_ride", "photos", "repeat_of", "source"], eventRows);
   await bulk("service_parts", ["event_id", "scooter_id", "part_code", "qty", "unit_cost", "batch", "replaced_at", "odometer_km", "reason", "prev_batch", "prev_life_km"], partRows, 500);
   await bulk("rider_complaints", ["id", "scooter_id", "rider_id", "reported_at", "category", "text", "severity", "after_event_id", "hours_after_service", "resolved"], complaintRows);

@@ -43,7 +43,7 @@ export default async function Home() {
         <Skyline />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="rise">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-lime"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />Live · 200 scooters · 5 hubs</div>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-lime"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />Live · 200 scooters · {hubs.length} hubs · {new Set(hubs.map((h) => h.city)).size} cities</div>
             <h1 className="text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-[3.5rem]">Every scooter.<br />Every part.<br /><span className="text-lime text-glow">Every fix — remembered.</span></h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#b5c0cf]">One lifetime <b className="text-white">health card</b> per scooter, filled by an <b className="text-white">AI service-log agent</b> straight from the mechanic’s note, so the next breakdown is predicted — not discovered by the rider.</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -115,16 +115,22 @@ export default async function Home() {
       </section>
 
       <section className="mb-2">
-        <CardTitle hint="open a hub">Hub pulse</CardTitle>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
-          {hubs.map((h) => (
-            <Link key={h.id} href="/ops" className="glass glass-hover block p-4">
-              <div className="text-[13px] font-medium">{h.name}</div>
-              <div className="text-[11px] text-mute">{h.city} · {h.scooters} scooters</div>
-              <div className="mt-3 flex items-center gap-3"><Ring value={h.avgHealth} size={52} stroke={5} /><div className="text-[11.5px] text-mute"><div><b className="text-white">{h.down}</b> in workshop</div><div><b className="text-white">{h.hold}</b> on hold · <b className="text-white">{h.check}</b> check</div></div></div>
-              <div className="mt-3 text-[11px] text-mute">bounce-back {h.events ? ((h.bb / h.events) * 100).toFixed(1) : "0"}%</div>
-            </Link>
-          ))}
+        <CardTitle hint="open a city in Fleet Inventory">City & area pulse</CardTitle>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+          {[...new Set(hubs.map((h) => h.city))].map((c) => {
+            const hs = hubs.filter((h) => h.city === c);
+            const n2 = hs.reduce((a, h) => a + h.scooters, 0);
+            const health = Math.round(hs.reduce((a, h) => a + h.avgHealth * h.scooters, 0) / Math.max(1, n2));
+            const down = hs.reduce((a, h) => a + h.down, 0), hold = hs.reduce((a, h) => a + h.hold, 0);
+            const ev = hs.reduce((a, h) => a + h.events, 0), bb = hs.reduce((a, h) => a + h.bb, 0);
+            return (
+              <Link key={c} href={`/fleet?city=${encodeURIComponent(c)}`} className="glass glass-hover block p-4">
+                <div className="flex items-start justify-between"><div><div className="text-[15px] font-medium">{c}</div><div className="text-[11px] text-mute">{n2} scooters · {hs.length} hubs</div></div><Ring value={health} size={52} stroke={5} /></div>
+                <div className="mt-3 text-[11.5px] text-mute"><b className="text-white">{down}</b> in workshop · <b className="text-white">{hold}</b> on hold · bounce-back <b className="text-white">{ev ? ((bb / ev) * 100).toFixed(1) : "0"}%</b></div>
+                <div className="mt-3 flex flex-wrap gap-1">{hs.flatMap((h) => h.areas).slice(0, 8).map((a: string) => <span key={a} className="rounded-full border border-line px-2 py-0.5 text-[10px] text-[#c5cfdd]">{a}</span>)}</div>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>

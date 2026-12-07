@@ -34,7 +34,7 @@ export function RiderApp({ list }: { list: RiderScooter[] }) {
               <div className="flex items-center justify-between text-[11px] text-mute"><span>Hi {s.rider.split(" ")[0]} 👋</span><span>{s.platform} rider</span></div>
               <div className="mt-1 text-lg font-semibold">Your scooter</div>
               <div className="relative mt-2 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-3">
-                <Scooter className="mx-auto h-[110px] w-full" spin={false} beam={false} />
+                <Scooter className="mx-auto h-[120px] w-auto" />
                 <div className="mt-1 flex items-center justify-between"><div><div className="text-[13px] font-medium">{s.reg}</div><div className="text-[11px] text-mute">{s.id} · {s.hub}</div></div>
                   <div className="text-center"><div className="grid h-12 w-12 place-items-center rounded-full border-2 text-xl font-bold" style={{ borderColor: tone, color: tone }}>{s.grade}</div><div className="mt-0.5 text-[9px] uppercase tracking-widest text-mute">health</div></div></div>
               </div>

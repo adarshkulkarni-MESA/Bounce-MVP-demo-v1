@@ -12,6 +12,7 @@ const EXPORTS = [
   ["risk", "Risk watchlist", "Components with ≥20% failure probability in 14 days, with reasons and actions.", "Reliability"],
   ["mechanics", "Mechanic scorecards", "Jobs, test-ride compliance, repeats, bounce-backs (coaching use).", "Hub managers"],
   ["hubs", "Hub performance", "Availability, workshop load, bounce-backs, service cost by hub.", "Leadership"],
+  ["pnl", "Vehicle P&L (modelled, 90d)", "Per-scooter revenue, service cost, rent lost to downtime and contribution; city and hub in the same file.", "Finance · Leadership"],
   ["complaints", "Rider voice", "Rider complaints, linked to the service job that preceded them.", "CX · Reliability"],
 ];
 
@@ -23,7 +24,7 @@ export default async function Reports() {
   const bad = batches.filter((b) => b.mult >= 1.8 && b.live > 0)[0];
   const summary = [
     `Bounce HealthOS – leadership summary (demo data, ${fm.now.toDateString()})`,
-    `• Fleet: ${M.length} scooters across 5 hubs, average health ${avg}/100; ${M.filter((m) => m.gate === "READY").length} ready, ${M.filter((m) => m.gate === "CHECK").length} need a check, ${M.filter((m) => m.gate === "HOLD").length} on hold.`,
+    `• Fleet: ${M.length} scooters across 9 hubs in 4 cities, average health ${avg}/100; ${M.filter((m) => m.gate === "READY").length} ready, ${M.filter((m) => m.gate === "CHECK").length} need a check, ${M.filter((m) => m.gate === "HOLD").length} on hold.`,
     `• Quality: bounce-back rate (serviced scooters back with a complaint ≤72h) ${bb}% over 90 days; first-time-fix ${(100 - Number(bb)).toFixed(1)}%.`,
     bad ? `• Alert: supplier batch ${bad.batch} (${bad.part}) fails ${bad.mult.toFixed(1)}× faster than others; ${bad.live} scooters carry it.` : `• No live supplier-batch alerts.`,
     `• Lifetime service spend in the demo fleet: ${lakh(ov.lifetimeCost)}.`,

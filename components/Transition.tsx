@@ -49,7 +49,7 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
               ))}
               <div className="absolute left-[8vw] top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.35em] text-lime/80">{sweep.label}</div>
             </div>
-            <Scooter className="absolute left-[-250px] top-1/2 h-[300px] w-[540px] -translate-y-1/2 drop-shadow-[0_0_40px_rgba(200,255,46,0.35)]" />
+            <Scooter className="absolute left-[-120px] top-1/2 h-auto w-[400px] -translate-y-1/2 drop-shadow-[0_0_50px_rgba(250,204,21,0.45)]" />
           </motion.div>
         )}
       </AnimatePresence>

@@ -16,10 +16,27 @@ const GAPS: [string, string, string, string, "core" | "parity" | "strong"][] = [
   ["Lifetime economics / lemon decisions", "Rare", "Lifetime spend per scooter, lemon watchlist (root-cause, refurbish or retire)", "Is cost-to-date per vehicle visible?", "strong"],
 ];
 
+const FE: [string, string, string, "they" | "us" | "parity" | "gap-hw"][] = [
+  ["Unified fleet dashboard", "Yes: one view across vehicles, drivers, trips, vendors, batteries, payments", "Yes: command center, city & hub views, exports", "parity"],
+  ["Live GPS tracking", "Yes (bundled hardware + SIM)", "No: needs IoT hardware or an OEM data feed", "gap-hw"],
+  ["Predictive maintenance alerts", "Claimed; basis not published (appears sensor-driven)", "Explainable per-component risk from service history, parts and supplier batch; PM-aware. No sensor data yet", "parity"],
+  ["Battery optimisation", "Claimed", "Battery SOH and cycles tracked per scooter; no BMS-level optimisation", "gap-hw"],
+  ["Driver behaviour analytics", "Yes", "No: needs telematics", "gap-hw"],
+  ["Automated dispatch, settlements, vendor workflows", "Yes", "Not built. Software-only, so buildable (rider payouts and settlements module)", "they"],
+  ["Per-vehicle profit & loss", "Stated as a goal for operators", "Built in this version: Vehicle P&L tab (modelled)", "parity"],
+  ["2W / 3W / 4W, EV and ICE", "Yes", "2W EV only; the parts catalogue is data-driven, so other types are an extension", "they"],
+  ["Structured service ledger: symptom → diagnosis → action, parts, sign-off, test ride", "Not described in public material", "Yes", "us"],
+  ["Part genealogy and supplier-batch early-failure detection", "Not described", "Yes, with claim pack for suppliers", "us"],
+  ["Bounce-back (72h) and first-time-fix metrics, release gate", "Not described", "Yes", "us"],
+  ["AI service-log agent (mechanic note → structured entry, human sign-off)", "Not described", "Yes, with guardrails and audit log", "us"],
+  ["Mechanic scorecards, rider-facing health card", "Not described", "Yes", "us"],
+  ["Proof at scale", "Company-reported: 20,000–30,000 vehicles, ~30% downtime reduction, ~25% cost saving (unverified)", "Synthetic 200-scooter demo; no real-world proof yet", "they"],
+];
+
 export default function Strategy() {
   return (
     <div>
-      <PageHead eyebrow="Leadership · Strategy & gaps" title="Is the idea good? Where is the real gap? What else to build?" sub="Straight answers: a defended core, the honest limits, a gap table against FleetOS’s inventory, and the five ideas worth exploring with capital and ROI on the table." />
+      <PageHead eyebrow="Leadership · Strategy & gaps" title="Is the idea good? Where is the real gap? What else to build?" sub="Straight answers: a defended core, the honest limits, gap tables against the FleetOS inventory and FleetEase.ai, and the five ideas worth exploring with capital and ROI on the table." />
 
       <section className="mb-8 grid gap-4 lg:grid-cols-2">
         <Card><CardTitle>Defending your idea</CardTitle>
@@ -46,6 +63,19 @@ export default function Strategy() {
         <div className="glass mt-4 overflow-x-auto p-0"><table className="bx"><thead><tr><th>Capability</th><th>Typical in an inventory module (hypothesis)</th><th>This tool</th><th>Verify on FleetOS</th><th>Type</th></tr></thead>
           <tbody>{GAPS.map(([a, b, c, d, t]) => <tr key={a}><td className="font-medium">{a}</td><td className="text-[12.5px] text-mute">{b}</td><td className="text-[12.5px]">{c}</td><td className="text-[12.5px] text-mute">{d}</td><td><Pill tone={t === "core" ? "good" : t === "strong" ? "info" : "default"}>{t === "core" ? "core gap" : t === "strong" ? "extension" : "parity"}</Pill></td></tr>)}</tbody></table></div>
         <p className="mt-3 text-[12.5px] text-mute">Difference in one line: an inventory answers <i>“where is the scooter and what is its status?”</i>. A health card answers <i>“what has happened to it, why did it fail, and what fails next?”</i>. Build it as a module that reads and writes the same vehicle record rather than a competing tool.</p>
+      </section>
+
+
+      <section className="mb-8">
+        <div className="mb-3 flex flex-wrap items-center gap-3"><h2 className="text-xl font-semibold">Competitor check: FleetEase.ai (by Zypp Electric)</h2><Pill tone="info">from public launch coverage, Dec 2025</Pill></div>
+        <Insight tone="warn" title="Source limits">The FleetEase.ai site is a client-rendered app, so I could read only its title and metadata, not the product pages. The left column comes from launch press coverage (company-supplied), so every metric is a company claim. “Not described” means absent from public material, not proof the feature does not exist. Please send screenshots or a demo login to verify.</Insight>
+        <div className="glass mt-4 overflow-x-auto p-0"><table className="bx"><thead><tr><th>Capability</th><th>FleetEase.ai (public claims)</th><th>This tool</th><th>Edge</th></tr></thead>
+          <tbody>{FE.map(([a, b, c, t]) => <tr key={a}><td className="font-medium">{a}</td><td className="text-[12.5px] text-mute">{b}</td><td className="text-[12.5px]">{c}</td><td><Pill tone={t === "us" ? "good" : t === "they" ? "bad" : t === "gap-hw" ? "warn" : "default"}>{t === "us" ? "ours" : t === "they" ? "theirs" : t === "gap-hw" ? "needs hardware" : "parity"}</Pill></td></tr>)}</tbody></table></div>
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
+          <Card><CardTitle>Are they the same product?</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]">Same category, different centre of gravity. FleetEase.ai is breadth: telematics, trips, payments and settlements for many operators. This tool is depth: the workshop memory behind every scooter, so the same fault is not fixed twice. They overlap on dashboards and “predictive maintenance” wording.</p></Card>
+          <Card><CardTitle>Can we build the same things?</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]"><b className="text-white">Software-only parts: yes</b> (dashboards, per-vehicle P&L, maintenance scheduling, settlements, vendor workflows), in weeks. <b className="text-white">Hardware-dependent parts</b> (live GPS, driver behaviour, battery optimisation) need devices or a vehicle-data feed. Because Bounce builds its own scooters, it can read controller and battery data natively, which a fleet operator buying third-party vehicles cannot.</p></Card>
+          <Card><CardTitle>What I recommend</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]">Do not clone their breadth. Win on service quality and parts intelligence first, then add telematics as an input to the same risk model (it improves predictions, which is where their “predictive” claim needs data). Also weigh the strategic risk: running Bounce’s service, parts and rider data on a competitor’s platform is a poor trade.</p></Card>
+        </div>
       </section>
 
       <section className="mb-8">

@@ -31,6 +31,16 @@ The reference `ops.demo.fleetos.bike/inventory` is OTP-gated and could not be in
 per-part lifetime history with batch/supplier, repeat-repair and bounce-back metrics, probabilistic 14-day failure risk, dispatch gate, mechanic-note → structured-entry agent with guardrails, lemon/batch watchlist, rider-facing card.
 **Input needed:** screenshots of the FleetOS pages to turn the hypothesis into a verified comparison.
 
+## FleetEase.ai (Zypp Electric) — competitor check
+FleetEase.ai is Zypp Electric's fleet platform, launched Dec 2025. Its site is a client-rendered app (only the title/metadata were readable), so this uses launch press coverage; all metrics are company claims.
+- **They offer (public claims):** unified dashboard, live GPS tracking, predictive-maintenance alerts, battery optimisation, driver-behaviour analytics, automated dispatch / settlements / vendor workflows, per-vehicle P&L as a goal, 2W/3W/4W and ICE support, a franchise program with bundled hardware + SIM, and reported 30% downtime reduction / 25% cost saving on 20,000–30,000 vehicles.
+- **Not described publicly (not proof of absence):** structured service ledger, part/supplier-batch genealogy, bounce-back and first-time-fix metrics, release gate, mechanic-note AI agent, mechanic scorecards, rider-facing health card.
+- **Difference:** same category, different centre of gravity: theirs is breadth (telematics + trips + payments); ours is workshop and parts memory.
+- **Can we build the same things?** Software-only parts (dashboard, per-vehicle P&L, maintenance scheduling, settlements) yes, in weeks; the P&L is built (`/economics`). Hardware-dependent parts (GPS, driver behaviour, battery optimisation) need devices or a vehicle-data feed; Bounce, as the scooter maker, can read controller/BMS data natively. Recommendation: do not clone breadth; win on service quality and parts intelligence, then feed telematics into the same risk model. Running service, parts and rider data on a competitor's platform is a strategic risk.
+
+## Cities and areas (demo data)
+9 hubs in 4 cities: Bengaluru (Koramangala, Whitefield, Yelahanka), Mumbai (Andheri, Powai), Hyderabad (Gachibowli, Madhapur), Delhi (Saket, Dwarka). Each hub serves 4–5 named localities; every scooter carries its area. Filters on Fleet Inventory, grouped view on Hubs & Mechanics, city pulse on the Command Center.
+
 ## Data & model
 Schema: `meta, hubs, mechanics, riders, parts_catalog, scooters, service_events, service_parts, rider_complaints, agent_runs` (`scripts/schema.sql`).
 Model: Weibull hazard per component, PM-aware exposure, supplier-batch multiplier `(failures+2)/(Σ(km/life)^k+2)` clamped 0.5–3.5, rider-complaint modifiers → health score 0–100, grade A–D, gate READY/CHECK/HOLD.

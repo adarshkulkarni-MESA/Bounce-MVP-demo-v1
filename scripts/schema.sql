@@ -3,7 +3,7 @@ drop table if exists agent_runs, rider_complaints, service_parts, service_events
 create table meta (key text primary key, value text not null);
 
 create table hubs (
-  id text primary key, name text not null, city text not null, bays int not null
+  id text primary key, name text not null, city text not null, bays int not null, areas text not null default ''
 );
 
 create table mechanics (
@@ -26,7 +26,7 @@ create table scooters (
   hub_id text not null references hubs(id), rider_id text references riders(id),
   commissioned_on date not null, odometer_km int not null, status text not null,
   battery_soh numeric not null, battery_cycles int not null, last_service_at timestamptz,
-  km_at_last_service int not null default 0
+  km_at_last_service int not null default 0, area text not null default ''
 );
 
 create table service_events (

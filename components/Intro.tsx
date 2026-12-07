@@ -33,7 +33,7 @@ export function Intro() {
               animate={phase === "ride" ? { x: -40, scale: 1.05 } : { scale: 1, y: 0, opacity: 1, rotate: 0 }}
               transition={phase === "ride" ? { duration: 0.4 } : { type: "spring", stiffness: 160, damping: 11, mass: 0.9 }}
             >
-              <Scooter className="h-[min(42vw,300px)] w-[min(80vw,560px)] drop-shadow-[0_20px_60px_rgba(200,255,46,0.35)]" />
+              <Scooter className="h-auto w-[min(70vw,400px)] drop-shadow-[0_20px_70px_rgba(250,204,21,0.4)]" />
             </motion.div>
             <motion.h1 className="mt-4 text-center text-4xl font-semibold tracking-tight sm:text-6xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }}>
               Bounce <span className="text-lime text-glow">HealthOS</span>

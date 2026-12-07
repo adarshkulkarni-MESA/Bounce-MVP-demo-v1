@@ -12,7 +12,7 @@ export const getNow = cache(async () => {
   return b > a ? b : a;
 });
 
-export const getHubs = cache(() => q(`select * from hubs order by id`));
+export const getHubs = cache(() => q(`select * from hubs order by array_position(array['Bengaluru','Mumbai','Hyderabad','Delhi'], city), id`));
 export const getMechanics = cache(() => q(`select m.*, h.name hub_name from mechanics m join hubs h on h.id=m.hub_id order by m.hub_id, m.role desc, m.name`));
 
 export const getScooters = cache(async (): Promise<ScooterRow[]> =>
@@ -131,13 +131,35 @@ export async function getHubStats() {
     const e = ev.find((x) => x.hub_id === h.id) ?? { n: 0, repeats: 0, skipped: 0, cost: 0, bb: 0 };
     const down = ms.filter((m) => ["in_service", "awaiting_parts"].includes(m.s.status)).length;
     return {
-      id: h.id as string, name: h.name as string, city: h.city as string, bays: h.bays as number, scooters: ms.length, ready: ms.filter((m) => m.s.status === "ready").length, rented: ms.filter((m) => m.s.status === "rented").length,
+      id: h.id as string, name: h.name as string, city: h.city as string, areas: (h.areas as string).split(", ").filter(Boolean), bays: h.bays as number, scooters: ms.length, ready: ms.filter((m) => m.s.status === "ready").length, rented: ms.filter((m) => m.s.status === "rented").length,
       down, avgHealth: Math.round(ms.reduce((a, m) => a + m.health, 0) / Math.max(1, ms.length)),
       hold: ms.filter((m) => m.gate === "HOLD").length, check: ms.filter((m) => m.gate === "CHECK").length,
       events: e.n as number, repeats: e.repeats as number, skipped: e.skipped as number, cost: Number(e.cost), bb: e.bb as number,
       expected14: ms.reduce((a, m) => a + m.expectedFailures, 0),
       revenueAtRiskPerDay: down * RENT_INR_PER_DAY,
     };
+  });
+}
+
+// ---- Vehicle P&L (modelled, 90 days) ----
+// Margin before service = revenue less energy/swap, insurance, payments and support (assumption). Service spend is then deducted.
+export const PNL_DAYS = 90, PNL_UTIL = 0.8, PNL_CONTRIB = 0.85;
+export async function getVehiclePnL() {
+  const fm = await getFleetModel();
+  const since = new Date(fm.now.getTime() - PNL_DAYS * 86400000).toISOString();
+  const ev = await q(`select scooter_id, count(*) filter (where kind = 'PM')::int pm, count(*) filter (where kind <> 'PM')::int cor,
+    count(*) filter (where repeat_of is not null)::int rep, coalesce(sum(cost_inr),0)::bigint cost
+    from service_events where performed_at >= $1 and kind <> 'Commissioning' group by scooter_id`, [since]);
+  const by = new Map(ev.map((e) => [e.scooter_id as string, e]));
+  return fm.models.map((m) => {
+    const e = by.get(m.s.id) ?? { pm: 0, cor: 0, rep: 0, cost: 0 };
+    const downDays = e.pm * 0.5 + e.cor * 0.75 + e.rep * 0.5 + (["in_service", "awaiting_parts"].includes(m.s.status) ? 1.5 : 0);
+    const gross = RENT_INR_PER_DAY * PNL_UTIL * (PNL_DAYS - downDays);
+    const lostRent = RENT_INR_PER_DAY * PNL_UTIL * downDays;
+    const serviceCost = Number(e.cost);
+    const contribution = gross * PNL_CONTRIB - serviceCost;
+    return { id: m.s.id, reg: m.s.reg_no, city: m.s.city, area: m.s.area, hub: m.s.hub_name, hubId: m.s.hub_id, lemon: m.lemon, health: m.health,
+      jobs: e.pm + e.cor, repeats: e.rep, downDays, revenue: gross, lostRent, serviceCost, contribution };
   });
 }
 

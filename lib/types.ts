@@ -1,5 +1,5 @@
 export type ScooterRow = {
-  id: string; reg_no: string; vin: string; model: string; hub_id: string; hub_name: string; city: string;
+  id: string; reg_no: string; vin: string; model: string; hub_id: string; hub_name: string; city: string; area: string;
   rider_id: string | null; rider_name: string | null; platform: string | null; tier: string | null;
   commissioned_on: string; odometer_km: number; status: string; battery_soh: number; battery_cycles: number;
   last_service_at: string | null; km_at_last_service: number;

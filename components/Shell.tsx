@@ -8,6 +8,7 @@ const NAV = [
   { group: "Leadership", items: [
     { href: "/", label: "Command Center", icon: "M3 12l9-8 9 8M5 10v10h14V10" },
     { href: "/reports", label: "Reports & Exports", icon: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6" },
+    { href: "/economics", label: "Vehicle P&L", icon: "M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6" },
     { href: "/strategy", label: "Strategy & Gaps", icon: "M4 19V9m6 10V5m6 14v-7m4 7H2" },
   ] },
   { group: "Operations", items: [
@@ -58,7 +59,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       ))}
       <div className="mt-auto rounded-2xl border border-line bg-white/[0.03] p-3 text-[11px] leading-relaxed text-mute">
-        <b className="text-[#dfe7f2]">Synthetic data.</b> 200 scooters · 5 hubs · ~2 yrs of invented service history. Concept demo for a case study – not affiliated with Bounce.
+        <b className="text-[#dfe7f2]">Synthetic data.</b> 200 scooters · 9 hubs · 4 cities · ~2 yrs of invented service history. Concept demo for a case study – not affiliated with Bounce.
       </div>
     </nav>
   );

@@ -7,8 +7,8 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
-// Illustrative costs / lives (INR, km). To be replaced with Bounce BOM + warranty data.
-export const PARTS: Part[] = [
+// Illustrative retail costs / lives (INR, km). To be replaced with Bounce BOM + warranty data.
+const RETAIL_PARTS: Part[] = [
   { code: "BRK-PAD", name: "Brake pad set", category: "Brakes", cost: 280, lifeKm: 5500, k: 2.2, supplier: "Apex Friction Co." },
   { code: "BRK-CBL", name: "Brake cable", category: "Brakes", cost: 160, lifeKm: 14000, k: 2.0, supplier: "Apex Friction Co." },
   { code: "BRK-DSC", name: "Front brake disc", category: "Brakes", cost: 950, lifeKm: 26000, k: 2.5, supplier: "Apex Friction Co." },
@@ -33,6 +33,9 @@ export const PARTS: Part[] = [
   { code: "DSP-CLS", name: "Display cluster", category: "Display", cost: 1650, lifeKm: 38000, k: 1.6, supplier: "Nimbus Electronics" },
   { code: "BDY-PNL", name: "Body panel", category: "Body", cost: 780, lifeKm: 60000, k: 1.2, supplier: "Shell Works" },
 ];
+// Bounce builds its own scooters, so the workshop draws parts at OEM transfer cost, assumed ~55% of retail.
+export const OEM_TRANSFER_FACTOR = 0.55;
+export const PARTS: Part[] = RETAIL_PARTS.map((p) => ({ ...p, cost: Math.round((p.cost * OEM_TRANSFER_FACTOR) / 10) * 10 }));
 export const PART_BY_CODE = Object.fromEntries(PARTS.map((p) => [p.code, p]));
 export const PARTS_BY_CATEGORY = (c: string) => PARTS.filter((p) => p.category === c);
 

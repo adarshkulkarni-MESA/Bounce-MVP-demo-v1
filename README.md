@@ -4,7 +4,7 @@ Concept demo for the Mesa BSL case *"Bounce: Scaling to 50,000 Scooters with Loy
 One lifetime **health card per scooter**, filled by an **AI service-log agent** from the mechanic's note,
 with a reliability model that predicts the next failure — plus the leadership, workshop, parts and rider views around it.
 
-> **Synthetic data.** 200 invented scooters, 5 hubs, ~2 years of invented service history, frozen "demo clock" (7 Dec 2026).
+> **Synthetic data.** 200 invented scooters, 9 hubs in 4 cities (Bengaluru, Mumbai, Hyderabad, Delhi), ~2 years of invented service history, frozen "demo clock" (7 Dec 2026).
 > Not affiliated with Bounce. No login (direct link) and public write endpoints — **demo only**.
 
 ## What's inside
@@ -12,16 +12,17 @@ with a reliability model that predicts the next failure — plus the leadership,
 | Area | Route | What it does |
 |---|---|---|
 | Command Center | `/` | Fleet KPIs, hotspot scooter, bounce-back rate, dispatch gate counts |
-| Fleet Inventory | `/fleet`, `/scooters/[id]` | 200 scooters, filters, per-scooter health card, timeline, parts, predictions |
-| Hubs & Mechanics | `/ops` | Hub/mechanic scorecards (first-time-fix, bounce-back) |
+| Fleet Inventory | `/fleet`, `/scooters/[id]` | 200 scooters, city / area / hub filters, per-scooter health card, timeline, parts, predictions |
+| Hubs & Mechanics | `/ops` | Hubs grouped by city with the areas each serves; mechanic scorecards |
+| Vehicle P&L | `/economics` | Modelled per-scooter revenue, service spend, rent lost to downtime, contribution; by city and hub; CSV export |
 | Parts & Batches | `/parts` | Supplier-batch failure index, lemon watchlist |
 | Service Desk · AI Agent | `/service` | Paste/dictate a mechanic note → structured entry → human commit. Photo capture option (client preview only) |
 | Risk Radar | `/risk` | 14-day failure probabilities, dispatch gate READY / CHECK / HOLD |
 | Rider App Preview | `/rider` | What the rider sees: health card, complaint button |
 | Reports & Exports | `/reports`, `/reports/brief` | CSV exports + printable leadership brief |
-| Strategy & Gaps | `/strategy` | Top-5 ideas with ROI calculator, gap table vs. a FleetOS-style inventory tool |
+| Strategy & Gaps | `/strategy` | Top-5 ideas with ROI calculator; gap tables vs. FleetOS (hypothesis) and FleetEase.ai (public claims) |
 
-UI: dark/lime dynamic theme, intro splash with an EV popping up, and a right→left EV sweep on every tab change (reduced-motion respected).
+UI: dark/lime dynamic theme, intro splash with the real Bounce scooter photo (`public/bounce-scooter.png`, cut out to transparent) popping up, and a right→left sweep on every tab change (reduced-motion respected).
 
 ## Stack
 Next.js 16 (App Router) · React 19 · Tailwind v4 · motion · Neon serverless Postgres · Vercel (region `sin1`).
@@ -47,7 +48,8 @@ flags for repeat repair, recently replaced part, risky batch, missing test ride,
 ## Honest limits
 - The reliability model (per-component Weibull hazard, batch multiplier, rider-complaint modifiers) is explainable but **not back-tested** — there is no real data yet.
 - ROI figures are built on stated assumptions (see `lib/ideas.ts`, editable in the UI); replace with Bounce actuals.
-- Photo capture is a UI placeholder; videos are replaced by live SVG animation (drop real clips in `public/`).
+- Photo capture is a UI placeholder; videos are replaced by animated transitions (drop real clips in `public/`).
+- Parts are priced at an assumed OEM transfer cost (55% of retail, `lib/catalog.ts`); Vehicle P&L revenue, utilisation, margin and downtime days are assumptions.
 
 See [`docs/ANALYSIS.md`](docs/ANALYSIS.md) for the case analysis, top-5 ideas and the verdict on the health-card idea.
 

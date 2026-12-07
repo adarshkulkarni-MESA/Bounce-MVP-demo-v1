@@ -1,4 +1,4 @@
-import { getBatchTable, getFleetModel, getHubStats, getMechanicStats, getNow } from "@/lib/queries";
+import { getBatchTable, getFleetModel, getHubStats, getMechanicStats, getNow, getVehiclePnL } from "@/lib/queries";
 import { q } from "@/lib/db";
 import { PART_BY_CODE } from "@/lib/catalog";
 
@@ -11,8 +11,8 @@ export async function GET(_: Request, { params }: { params: Promise<{ kind: stri
   let body = "";
   if (kind === "fleet") {
     const fm = await getFleetModel();
-    body = csv(["scooter_id", "reg_no", "hub", "city", "model", "status", "rider", "platform", "odometer_km", "battery_soh", "health", "grade", "dispatch_gate", "gate_reasons", "top_risk", "top_risk_p14", "expected_failures_14d", "repeats_30d", "lemon_watch", "last_service"],
-      fm.models.map((m) => [m.s.id, m.s.reg_no, m.s.hub_name, m.s.city, m.s.model, m.s.status, m.s.rider_name, m.s.platform, m.s.odometer_km, m.s.battery_soh, m.health, m.grade, m.gate, m.gateWhy.join(" | "), m.risks[0].name, m.risks[0].p14.toFixed(2), m.expectedFailures.toFixed(2), m.repeats30, m.lemon, m.s.last_service_at]));
+    body = csv(["scooter_id", "reg_no", "city", "area", "hub", "model", "status", "rider", "platform", "odometer_km", "battery_soh", "health", "grade", "dispatch_gate", "gate_reasons", "top_risk", "top_risk_p14", "expected_failures_14d", "repeats_30d", "lemon_watch", "last_service"],
+      fm.models.map((m) => [m.s.id, m.s.reg_no, m.s.city, m.s.area, m.s.hub_name, m.s.model, m.s.status, m.s.rider_name, m.s.platform, m.s.odometer_km, m.s.battery_soh, m.health, m.grade, m.gate, m.gateWhy.join(" | "), m.risks[0].name, m.risks[0].p14.toFixed(2), m.expectedFailures.toFixed(2), m.repeats30, m.lemon, m.s.last_service_at]));
   } else if (kind === "service") {
     const now = await getNow();
     const rows = await q(`select e.id, e.scooter_id, e.performed_at, h.name hub, e.kind, e.category, e.symptom, e.diagnosis, e.action, e.labor_min, e.cost_inr, e.odometer_km, e.outcome, e.test_ride, e.photos, e.repeat_of, m.name mechanic, s.name signoff,
@@ -37,7 +37,11 @@ export async function GET(_: Request, { params }: { params: Promise<{ kind: stri
       rows.map((m: any) => [m.name, m.role, m.hub_name, m.events, m.events ? Math.round((m.tested / m.events) * 100) : "", m.repeats, m.bb, m.avg_labor]));
   } else if (kind === "hubs") {
     const rows = await getHubStats();
-    body = csv(["hub", "city", "scooters", "on_rent", "ready", "in_workshop", "hold", "check", "avg_health", "services_90d", "bounce_backs_90d", "test_ride_skipped_90d", "service_cost_90d_inr"], rows.map((h) => [h.name, h.city, h.scooters, h.rented, h.ready, h.down, h.hold, h.check, h.avgHealth, h.events, h.bb, h.skipped, h.cost]));
+    body = csv(["hub", "city", "areas_served", "scooters", "on_rent", "ready", "in_workshop", "hold", "check", "avg_health", "services_90d", "bounce_backs_90d", "test_ride_skipped_90d", "service_cost_90d_inr"], rows.map((h) => [h.name, h.city, h.areas.join("; "), h.scooters, h.rented, h.ready, h.down, h.hold, h.check, h.avgHealth, h.events, h.bb, h.skipped, h.cost]));
+  } else if (kind === "pnl") {
+    const rows = await getVehiclePnL();
+    body = csv(["scooter_id", "reg_no", "city", "area", "hub", "health", "jobs_90d", "repeat_repairs_90d", "downtime_days_modelled", "revenue_inr", "rent_lost_to_downtime_inr", "service_cost_inr", "contribution_after_service_inr", "lemon_watch"],
+      rows.map((r) => [r.id, r.reg, r.city, r.area, r.hub, r.health, r.jobs, r.repeats, r.downDays.toFixed(2), Math.round(r.revenue), Math.round(r.lostRent), r.serviceCost, Math.round(r.contribution), r.lemon]));
   } else if (kind === "complaints") {
     const rows = await q(`select c.id, c.scooter_id, c.reported_at, c.category, c.text, c.severity, c.after_event_id, c.hours_after_service from rider_complaints c order by reported_at desc limit 3000`);
     body = csv(["id", "scooter_id", "reported_at", "category", "text", "severity", "after_service_event", "hours_after_service"], rows.map((r) => [r.id, r.scooter_id, new Date(r.reported_at).toISOString(), r.category, r.text, r.severity, r.after_event_id, r.hours_after_service]));
