@@ -14,7 +14,7 @@ export function RiderApp({ list }: { list: RiderScooter[] }) {
   const [sent, setSent] = useState<{ id: string; linked: string | null } | null>(null);
   const [busy, setBusy] = useState(false);
   const [photo, setPhoto] = useState<string | null>(null);
-  const tone = { A: "#34f5a0", B: "#c8ff2e", C: "#ffb020", D: "#ff4d5e" }[s.grade];
+  const tone = { A: "#34f5a0", B: "#ffd60a", C: "#ff8f3a", D: "#ff4d5e" }[s.grade];
 
   async function send() {
     setBusy(true);
@@ -27,7 +27,7 @@ export function RiderApp({ list }: { list: RiderScooter[] }) {
   return (
     <div className="grid items-start gap-8 lg:grid-cols-[380px_1fr]">
       <div className="mx-auto w-[360px]">
-        <div className="rounded-[44px] border border-white/15 bg-[#0a0d13] p-3 shadow-[0_40px_120px_-30px_rgba(200,255,46,0.25)]">
+        <div className="rounded-[44px] border border-white/15 bg-[#0a0d13] p-3 shadow-[0_40px_120px_-30px_rgba(255,214,10,0.25)]">
           <div className="relative h-[690px] overflow-hidden rounded-[34px] bg-gradient-to-b from-[#0d1320] to-[#070a10]">
             <div className="absolute left-1/2 top-2 h-5 w-24 -translate-x-1/2 rounded-full bg-black" />
             <div className="h-full overflow-y-auto px-4 pb-6 pt-10">
@@ -46,9 +46,9 @@ export function RiderApp({ list }: { list: RiderScooter[] }) {
               </div>
               <div className="mt-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3">
                 <div className="text-[13px] font-medium">Feeling something off?</div><div className="text-[11px] text-mute">Tell us in one tap — a mechanic is alerted before it becomes a breakdown.</div>
-                <div className="mt-2.5 flex flex-wrap gap-1.5">{TAGS.map(([c, l]) => <button key={c} onClick={() => setSel(sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c])} className={cx("rounded-full border px-3 py-1.5 text-[11.5px] transition", sel.includes(c) ? "border-lime bg-lime/15 text-lime" : "border-white/15 text-[#c5cfdd]")}>{l}</button>)}</div>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">{TAGS.map(([c, l]) => <button key={c} onClick={() => setSel(sel.includes(c) ? sel.filter((x) => x !== c) : [...sel, c])} className={cx("rounded-full border px-3 py-1.5 text-[11.5px] transition", sel.includes(c) ? "border-brand bg-brand/15 text-brand" : "border-white/15 text-[#d6d0c2]")}>{l}</button>)}</div>
                 <label className="mt-2.5 flex cursor-pointer items-center gap-2 text-[11.5px] text-mute">📷 Add a photo<input type="file" accept="image/*" capture="environment" className="hidden" onChange={(e) => setPhoto(e.target.files?.[0] ? URL.createObjectURL(e.target.files[0]) : null)} />{/* eslint-disable-next-line @next/next/no-img-element */}{photo && <img src={photo} alt="" className="h-8 w-8 rounded-md object-cover" />}</label>
-                <button disabled={!sel.length || busy} onClick={send} className="mt-3 w-full rounded-xl bg-lime py-2.5 text-[13px] font-semibold text-ink disabled:opacity-40">{busy ? "Sending…" : "Report to workshop"}</button>
+                <button disabled={!sel.length || busy} onClick={send} className="mt-3 w-full rounded-xl bg-brand py-2.5 text-[13px] font-semibold text-ink disabled:opacity-40">{busy ? "Sending…" : "Report to workshop"}</button>
                 <AnimatePresence>{sent && <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-2.5 rounded-lg border border-mint/40 bg-mint/10 p-2.5 text-[11.5px] text-mint">Logged as {sent.id}. {sent.linked ? `Linked to your last service (${sent.linked}) so the workshop can re-check it.` : "Ops has been notified."}</motion.div>}</AnimatePresence>
               </div>
             </div>
@@ -56,10 +56,10 @@ export function RiderApp({ list }: { list: RiderScooter[] }) {
         </div>
       </div>
       <div className="space-y-5">
-        <div className="glass p-5"><div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-[#c5cfdd]">Preview as rider</div>
-          <select value={id} onChange={(e) => { setId(e.target.value); setSent(null); setSel([]); }} className="w-full rounded-lg border border-line bg-[#0b0f16] px-3 py-2 text-[13px] outline-none">{list.map((x) => <option key={x.id} value={x.id}>{x.id} · {x.rider} · grade {x.grade}</option>)}</select></div>
+        <div className="glass p-5"><div className="mb-2 text-[12px] uppercase tracking-[0.14em] text-[#d6d0c2]">Preview as rider</div>
+          <select value={id} onChange={(e) => { setId(e.target.value); setSent(null); setSel([]); }} className="w-full rounded-lg border border-line bg-[#121110] px-3 py-2 text-[13px] outline-none">{list.map((x) => <option key={x.id} value={x.id}>{x.id} · {x.rider} · grade {x.grade}</option>)}</select></div>
         <div className="glass space-y-3 p-5 text-[13.5px] leading-relaxed text-[#b5c0cf]">
-          <div className="text-[12px] uppercase tracking-[0.14em] text-[#c5cfdd]">Why this belongs in the rider app (and what it doesn’t do)</div>
+          <div className="text-[12px] uppercase tracking-[0.14em] text-[#d6d0c2]">Why this belongs in the rider app (and what it doesn’t do)</div>
           <p>• <b className="text-white">Trust at handover:</b> “Brakes and tyres checked 2 days ago, new pads” turns a feeling of “is this bike safe?” into evidence. Gig riders judge a rental fleet by the first 3 days.</p>
           <p>• <b className="text-white">Structured discomfort signal:</b> one-tap tags feed the same health card. A complaint within 72 hours of a service is auto-linked to that job, which is exactly the bounce-back the workshop never sees today.</p>
           <p>• <b className="text-white">Honest limit:</b> mechanics and ops are the primary users. The rider view is a retention and signal-capture surface, not where the predictions are made. Never show riders failure probabilities.</p>

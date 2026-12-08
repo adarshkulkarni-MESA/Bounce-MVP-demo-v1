@@ -20,9 +20,9 @@ with a reliability model that predicts the next failure — plus the leadership,
 | Risk Radar | `/risk` | 14-day failure probabilities, dispatch gate READY / CHECK / HOLD |
 | Rider App Preview | `/rider` | What the rider sees: health card, complaint button |
 | Reports & Exports | `/reports`, `/reports/brief` | CSV exports + printable leadership brief |
-| Strategy & Gaps | `/strategy` | Top-5 ideas with ROI calculator; gap tables vs. FleetOS (hypothesis) and FleetEase.ai (public claims) |
+| Case & ROI (footer link) | `/strategy` | Top-5 ideas with ROI calculator; gap tables vs. FleetOS (hypothesis) and FleetEase.ai (public claims) |
 
-UI: dark/lime dynamic theme, intro splash with the real Bounce scooter photo (`public/bounce-scooter.png`, cut out to transparent) popping up, and a right→left sweep on every tab change (reduced-motion respected).
+UI: Bounce-yellow-on-warm-black dynamic theme, one department-grouped sidebar (Log a service button, scooter search on `/`), intro splash with the real Bounce scooter photo (`public/bounce-scooter.png`, cut out to transparent) popping up, and a right→left sweep on every tab change (reduced-motion respected).
 
 ## Stack
 Next.js 16 (App Router) · React 19 · Tailwind v4 · motion · Neon serverless Postgres · Vercel (region `sin1`).

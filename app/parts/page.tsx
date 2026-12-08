@@ -17,7 +17,7 @@ export default async function Parts() {
 
   return (
     <div>
-      <PageHead eyebrow="Operations · Parts & supplier batches" title="When a batch is bad, history finds it first" sub="Every part carries a batch code on the health card. Early-failure index = observed failures ÷ failures expected from the catalogue life, shrunk toward 1. Above 1.8× is a supplier conversation." right={<a href="/api/export/batches" className="rounded-full border border-lime/40 px-4 py-2 text-[13px] text-lime hover:bg-lime/10">Download supplier claim pack (CSV)</a>} />
+      <PageHead eyebrow="Workshop · Parts & suppliers" title="When a batch is bad, history finds it first" sub="Every part carries a batch code on the health card. Early-failure index = observed failures ÷ failures expected from the catalogue life, shrunk toward 1. Above 1.8× is a supplier conversation." right={<a href="/api/export/batches" className="rounded-full border border-brand/40 px-4 py-2 text-[13px] text-brand hover:bg-brand/10">Download supplier claim pack (CSV)</a>} />
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Batches flagged ≥1.8×" value={bad.length} sub={`${live.length} still in the field`} tone="bad" />
         <Kpi label="Scooters carrying a flagged batch" value={live.reduce((a, r) => a + r.live, 0)} sub="recheck at next PM" tone="warn" delay={60} />
@@ -28,7 +28,7 @@ export default async function Parts() {
         <div className="px-5 pt-5"><CardTitle hint="n ≥ 10 retired units or ≥ 20 live">Batch quality league (worst first)</CardTitle></div>
         <div className="overflow-x-auto"><table className="bx"><thead><tr><th>Part</th><th>Batch</th><th>Supplier</th><th>Early-failure index</th><th>Retired</th><th>Failed</th><th>In field now</th><th>Claim potential</th><th /></tr></thead>
           <tbody>{rows.slice(0, 18).map((r) => (
-            <tr key={r.code + r.batch}><td>{r.part}<div className="font-mono text-[10.5px] text-mute">{r.code}</div></td><td className="font-mono text-lime">{r.batch}</td><td className="text-[#c5cfdd]">{r.supplier}</td>
+            <tr key={r.code + r.batch}><td>{r.part}<div className="font-mono text-[10.5px] text-mute">{r.code}</div></td><td className="font-mono text-brand">{r.batch}</td><td className="text-[#d6d0c2]">{r.supplier}</td>
               <td><span className={`num text-base font-semibold ${r.mult >= 1.8 ? "text-red" : r.mult >= 1.3 ? "text-amber" : "text-mint"}`}>{r.mult.toFixed(1)}×</span></td>
               <td className="num">{r.n}</td><td className="num">{r.fails}</td><td className="num">{r.live || "—"}</td><td className="num">{claim(r) > 0 && r.mult >= 1.8 ? inr(claim(r)) : "—"}</td>
               <td>{r.mult >= 1.8 && r.live > 0 ? <Pill tone="bad">recheck live units</Pill> : r.mult >= 1.8 ? <Pill tone="warn">claim</Pill> : null}</td></tr>))}</tbody></table></div>

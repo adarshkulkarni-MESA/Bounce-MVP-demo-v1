@@ -17,7 +17,7 @@ function Passport({ id }: { id: string }) {
   const finder = (x: number, y: number) => (x < 7 && y < 7) || (x > 13 && y < 7) || (x < 7 && y > 13);
   return (
     <svg viewBox="0 0 21 21" className="h-24 w-24 rounded-lg bg-white p-1.5" shapeRendering="crispEdges" aria-label="Passport code (illustrative)">
-      {cells.map((on, i) => { const x = i % 21, y = Math.floor(i / 21); const f = finder(x, y); const edge = f && (x % 14 === 0 || x % 14 === 6 || y % 14 === 0 || y % 14 === 6 || ((x % 14 >= 2 && x % 14 <= 4) && (y % 14 >= 2 && y % 14 <= 4))); return (f ? edge : on) ? <rect key={i} x={x} y={y} width={1} height={1} fill="#06080c" /> : null; })}
+      {cells.map((on, i) => { const x = i % 21, y = Math.floor(i / 21); const f = finder(x, y); const edge = f && (x % 14 === 0 || x % 14 === 6 || y % 14 === 0 || y % 14 === 6 || ((x % 14 >= 2 && x % 14 <= 4) && (y % 14 >= 2 && y % 14 <= 4))); return (f ? edge : on) ? <rect key={i} x={x} y={y} width={1} height={1} fill="#0a0908" /> : null; })}
     </svg>
   );
 }
@@ -46,7 +46,7 @@ export default async function ScooterCard({ params }: { params: Promise<{ id: st
 
   return (
     <div>
-      <div className="no-print mb-4 text-[12px] text-mute"><Link href="/fleet" className="hover:text-lime">← Fleet inventory</Link></div>
+      <div className="no-print mb-4 text-[12px] text-mute"><Link href="/fleet" className="hover:text-brand">← Fleet inventory</Link></div>
       <section className="glass relative mb-6 overflow-hidden p-6 lg:p-8">
         <div className="grid-bg absolute inset-0 opacity-40" />
         <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_1.05fr]">
@@ -63,7 +63,7 @@ export default async function ScooterCard({ params }: { params: Promise<{ id: st
               <Passport id={s.id} />
             </div>
             <div className="no-print mt-5 flex flex-wrap gap-3">
-              <Link href={`/service?scooter=${s.id}`} className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Log service for this scooter →</Link>
+              <Link href={`/service?scooter=${s.id}`} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink hover:brightness-110">Log service for this scooter →</Link>
               <PrintButton label="Print health card" />
             </div>
           </div>

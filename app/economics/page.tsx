@@ -27,7 +27,7 @@ export default async function Economics() {
   return (
     <div>
       <PageHead eyebrow="Leadership · Vehicle P&L" title="What each scooter actually earns after it is serviced" sub={`Modelled for the last ${PNL_DAYS} days: ₹${RENT_INR_PER_DAY}/day rent × ${PNL_UTIL * 100}% utilisation × ${PNL_CONTRIB * 100}% margin before service, minus service spend from the ledger, minus the rent lost while a scooter sits in the workshop. Revenue and downtime are assumptions; service cost comes from the health-card ledger.`}
-        right={<a href="/api/export/pnl" className="no-print rounded-full border border-lime/40 px-4 py-2 text-[13px] text-lime hover:bg-lime/10">Export per-scooter CSV</a>} />
+        right={<a href="/api/export/pnl" className="no-print rounded-full border border-brand/40 px-4 py-2 text-[13px] text-brand hover:bg-brand/10">Export per-scooter CSV</a>} />
       <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Kpi label="Modelled revenue" value={lakh(tot.rev)} sub={`${rows.length} scooters · ${PNL_DAYS} days`} />
         <Kpi label="Service spend" value={lakh(tot.cost)} sub={`${((tot.cost / tot.rev) * 100).toFixed(1)}% of revenue`} tone="warn" delay={0.05} />
@@ -47,7 +47,7 @@ export default async function Economics() {
 
       <Card className="p-0"><div className="px-5 pt-5"><CardTitle hint="lowest contribution after service">Scooters to review: repair, refurbish or retire</CardTitle></div>
         <div className="overflow-x-auto"><table className="bx"><thead><tr><th>Scooter</th><th>City · Area</th><th>Jobs (90d)</th><th>Repeats</th><th>Downtime days</th><th>Service spend</th><th>Contribution</th><th></th></tr></thead>
-          <tbody>{worst.map((r) => <tr key={r.id}><td><Link href={`/scooters/${r.id}`} className="font-medium hover:text-lime">{r.id}</Link><div className="text-[11px] text-mute">{r.reg}</div></td><td>{r.city}<div className="text-[11px] text-mute">{r.area}</div></td><td className="num">{r.jobs}</td><td className="num">{r.repeats}</td><td className="num">{r.downDays.toFixed(1)}</td><td className="num">{inr(r.serviceCost)}</td><td className={`num ${r.contribution < 0 ? "text-red" : ""}`}>{inr(r.contribution)}</td><td>{r.lemon && <Pill tone="warn">lemon watch</Pill>}</td></tr>)}</tbody></table></div>
+          <tbody>{worst.map((r) => <tr key={r.id}><td><Link href={`/scooters/${r.id}`} className="font-medium hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg}</div></td><td>{r.city}<div className="text-[11px] text-mute">{r.area}</div></td><td className="num">{r.jobs}</td><td className="num">{r.repeats}</td><td className="num">{r.downDays.toFixed(1)}</td><td className="num">{inr(r.serviceCost)}</td><td className={`num ${r.contribution < 0 ? "text-red" : ""}`}>{inr(r.contribution)}</td><td>{r.lemon && <Pill tone="warn">lemon watch</Pill>}</td></tr>)}</tbody></table></div>
       </Card>
     </div>
   );

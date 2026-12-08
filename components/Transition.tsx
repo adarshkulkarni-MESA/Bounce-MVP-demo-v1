@@ -42,14 +42,14 @@ export function TransitionProvider({ children }: { children: ReactNode }) {
             aria-hidden
           >
             {/* the wipe panel trailing behind the scooter */}
-            <div className="absolute inset-y-0 left-[210px] right-[-40%]" style={{ background: "linear-gradient(90deg, #0b1208 0%, #06080c 22%)" }}>
+            <div className="absolute inset-y-0 left-[290px] right-[-40%]" style={{ background: "linear-gradient(90deg, #17130a 0%, #0a0908 22%)" }}>
               <div className="absolute inset-0 grid-bg opacity-60" />
               {[18, 32, 47, 63, 78].map((t, i) => (
-                <span key={t} className="absolute h-[2px] rounded-full" style={{ top: `${t}%`, right: `${8 + i * 9}%`, width: `${180 + i * 60}px`, background: "linear-gradient(90deg, transparent, rgba(200,255,46,.7))" }} />
+                <span key={t} className="absolute h-[2px] rounded-full" style={{ top: `${t}%`, right: `${8 + i * 9}%`, width: `${180 + i * 60}px`, background: "linear-gradient(90deg, transparent, rgba(255,214,10,.7))" }} />
               ))}
-              <div className="absolute left-[8vw] top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.35em] text-lime/80">{sweep.label}</div>
+              <div className="absolute left-[8vw] top-1/2 -translate-y-1/2 text-[11px] uppercase tracking-[0.35em] text-brand/80">{sweep.label}</div>
             </div>
-            <Scooter className="absolute left-[-120px] top-1/2 h-auto w-[400px] -translate-y-1/2 drop-shadow-[0_0_50px_rgba(250,204,21,0.45)]" />
+            <Scooter className="absolute left-0 top-1/2 z-10 h-auto w-[400px] -translate-y-1/2 drop-shadow-[0_0_50px_rgba(255,214,10,0.45)]" />
           </motion.div>
         )}
       </AnimatePresence>

@@ -43,17 +43,17 @@ export default async function Home() {
         <Skyline />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="rise">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-lime"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-lime" />Live · 200 scooters · {hubs.length} hubs · {new Set(hubs.map((h) => h.city)).size} cities</div>
-            <h1 className="text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-[3.5rem]">Every scooter.<br />Every part.<br /><span className="text-lime text-glow">Every fix — remembered.</span></h1>
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-brand"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />Live · 200 scooters · {hubs.length} hubs · {new Set(hubs.map((h) => h.city)).size} cities</div>
+            <h1 className="text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-[3.5rem]">Every scooter.<br />Every part.<br /><span className="text-brand text-glow">Every fix — remembered.</span></h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#b5c0cf]">One lifetime <b className="text-white">health card</b> per scooter, filled by an <b className="text-white">AI service-log agent</b> straight from the mechanic’s note, so the next breakdown is predicted — not discovered by the rider.</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <SweepLink href="/service" label="Service Desk" className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110">Log a service with the agent →</SweepLink>
-              <SweepLink href={`/scooters/${star.s.id}`} label="Health Card" className="rounded-full border border-line px-5 py-2.5 text-sm text-white transition hover:border-lime/50">Open the riskiest scooter ({star.s.id})</SweepLink>
+              <SweepLink href="/service" label="Service Desk" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110">Log a service with the agent →</SweepLink>
+              <SweepLink href={`/scooters/${star.s.id}`} label="Health Card" className="rounded-full border border-line px-5 py-2.5 text-sm text-white transition hover:border-brand/50">Open the riskiest scooter ({star.s.id})</SweepLink>
             </div>
           </div>
           <div className="relative pb-6">
             <HeroScooter hot={hot} />
-            <div className="mt-2 text-center text-[11px] text-mute">Live hotspots on <b className="text-[#dfe7f2]">{star.s.id}</b> · {star.s.reg_no} · {star.s.hub_name} · health <b className="num text-white">{star.health}</b></div>
+            <div className="mt-2 text-center text-[11px] text-mute">Live hotspots on <b className="text-[#ece6d8]">{star.s.id}</b> · {star.s.reg_no} · {star.s.hub_name} · health <b className="num text-white">{star.health}</b></div>
           </div>
         </div>
       </section>
@@ -71,8 +71,8 @@ export default async function Home() {
       <section className="mb-6 grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardTitle hint="last 26 weeks">Bounce-back trend: services followed by a rider complaint within 72h</CardTitle>
-          <Columns data={weekly.map((w) => ({ label: w.wk.slice(5), v: w.events, l: w.bb * 6 }))} height={170} color="rgba(61,224,255,.55)" line="#c8ff2e" />
-          <div className="mt-2 flex gap-5 text-[11px] text-mute"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-cyan/60" />services / week</span><span><i className="mr-1.5 inline-block h-[2px] w-4 bg-lime align-middle" />bounce-backs (×6 for scale)</span></div>
+          <Columns data={weekly.map((w) => ({ label: w.wk.slice(5), v: w.events, l: w.bb * 6 }))} height={170} color="rgba(61,224,255,.55)" line="#ffd60a" />
+          <div className="mt-2 flex gap-5 text-[11px] text-mute"><span><i className="mr-1.5 inline-block h-2 w-2 rounded-sm bg-cyan/60" />services / week</span><span><i className="mr-1.5 inline-block h-[2px] w-4 bg-brand align-middle" />bounce-backs (×6 for scale)</span></div>
         </Card>
         <Card>
           <CardTitle hint="AI-generated from the data">Agent briefing</CardTitle>
@@ -80,7 +80,7 @@ export default async function Home() {
             {topBatch && <Insight tone="bad" title={`Batch ${topBatch.batch} (${topBatch.part}) is failing ${topBatch.mult.toFixed(1)}× faster`}>{topBatch.live} scooters carry it today · {topBatch.fails} of {topBatch.n} early units already failed. Recheck at next PM; raise supplier claim ({topBatch.part}).</Insight>}
             <Insight tone="warn" title={`${skipped.toFixed(0)}% of services skipped the test ride`}>Skipped test rides drive a disproportionate share of bounce-backs. Make the ride a release-gate, not a checkbox.</Insight>
             <Insight tone="info" title={`${lemons.length} scooters on the lemon watchlist`}>3+ repeat repairs in 90 days or repeated electronics swaps. Decide: root-cause, refurbish or retire.</Insight>
-            {pastBatches[0] && <Insight tone="good" title={`History pays: ${pastBatches[0].batch} was traced`}>Past batch with {pastBatches[0].mult.toFixed(1)}× early failures is now out of the field. Claim potential is on the Parts tab.</Insight>}
+            {pastBatches[0] && <Insight tone="good" title={`History pays: ${pastBatches[0].batch} was traced`}>Past batch with {pastBatches[0].mult.toFixed(1)}× early failures is now out of the field. Claim potential is under Parts & Suppliers.</Insight>}
           </div>
         </Card>
       </section>
@@ -94,7 +94,7 @@ export default async function Home() {
           <CardTitle hint="health · gate">Riskiest scooters right now</CardTitle>
           <div className="space-y-2">
             {worst.map((m) => (
-              <Link key={m.s.id} href={`/scooters/${m.s.id}`} className="flex items-center gap-3 rounded-xl border border-line px-3 py-2 transition hover:border-lime/40">
+              <Link key={m.s.id} href={`/scooters/${m.s.id}`} className="flex items-center gap-3 rounded-xl border border-line px-3 py-2 transition hover:border-brand/40">
                 <Ring value={m.health} size={38} stroke={4} />
                 <div className="min-w-0 flex-1"><div className="truncate text-[13px]">{m.s.id} · {m.s.reg_no}</div><div className="truncate text-[11px] text-mute">{m.risks[0].name} {Math.round(m.risks[0].p14 * 100)}% · {m.s.hub_name}</div></div>
                 <GateBadge g={m.gate} />
@@ -109,7 +109,7 @@ export default async function Home() {
             <Row k="Cost per bounce-back (downtime + rework)" v={inr(reworkCostPerEvent)} />
             <Row k="90-day leakage in this 200-bike demo" v={inr(ov.bb * reworkCostPerEvent)} />
             <Row k="Scaled to 15,000 scooters / yr" v={lakh((ov.bb * reworkCostPerEvent * 4 * 15000) / n)} strong />
-            <p className="pt-1 text-[11.5px] leading-relaxed text-mute">Illustrative: 0.75 workshop day × ₹{RENT_INR_PER_DAY}/day × 70% contribution + ₹300 rework. See Strategy tab for the full model and assumptions.</p>
+            <p className="pt-1 text-[11.5px] leading-relaxed text-mute">Illustrative: 0.75 workshop day × ₹{RENT_INR_PER_DAY}/day × 70% contribution + ₹300 rework. See Case & ROI for the full model and assumptions.</p>
           </div>
         </Card>
       </section>
@@ -127,7 +127,7 @@ export default async function Home() {
               <Link key={c} href={`/fleet?city=${encodeURIComponent(c)}`} className="glass glass-hover block p-4">
                 <div className="flex items-start justify-between"><div><div className="text-[15px] font-medium">{c}</div><div className="text-[11px] text-mute">{n2} scooters · {hs.length} hubs</div></div><Ring value={health} size={52} stroke={5} /></div>
                 <div className="mt-3 text-[11.5px] text-mute"><b className="text-white">{down}</b> in workshop · <b className="text-white">{hold}</b> on hold · bounce-back <b className="text-white">{ev ? ((bb / ev) * 100).toFixed(1) : "0"}%</b></div>
-                <div className="mt-3 flex flex-wrap gap-1">{hs.flatMap((h) => h.areas).slice(0, 8).map((a: string) => <span key={a} className="rounded-full border border-line px-2 py-0.5 text-[10px] text-[#c5cfdd]">{a}</span>)}</div>
+                <div className="mt-3 flex flex-wrap gap-1">{hs.flatMap((h) => h.areas).slice(0, 8).map((a: string) => <span key={a} className="rounded-full border border-line px-2 py-0.5 text-[10px] text-[#d6d0c2]">{a}</span>)}</div>
               </Link>
             );
           })}
@@ -138,5 +138,5 @@ export default async function Home() {
 }
 
 function Row({ k, v, strong }: { k: string; v: string; strong?: boolean }) {
-  return <div className={`flex items-baseline justify-between gap-3 border-b border-line pb-2 ${strong ? "text-lime" : ""}`}><span className="text-mute">{k}</span><span className={`num ${strong ? "text-xl font-semibold" : "font-medium"}`}>{v}</span></div>;
+  return <div className={`flex items-baseline justify-between gap-3 border-b border-line pb-2 ${strong ? "text-brand" : ""}`}><span className="text-mute">{k}</span><span className={`num ${strong ? "text-xl font-semibold" : "font-medium"}`}>{v}</span></div>;
 }

@@ -9,7 +9,7 @@ export default async function Ops() {
   const worstHub = [...hubs].sort((a, b) => b.skipped / Math.max(1, b.events) - a.skipped / Math.max(1, a.events))[0];
   return (
     <div>
-      <PageHead eyebrow="Operations · Hubs & mechanics" title="Hub performance and workshop discipline" sub="Where the downtime, skipped test rides and bounce-backs concentrate. Scorecards are coaching signals: small samples, and a hub with junior-heavy benches will look worse until trained." />
+      <PageHead eyebrow="Operations · Cities & hubs" title="Hub performance and workshop discipline" sub="Where the downtime, skipped test rides and bounce-backs concentrate. Scorecards are coaching signals: small samples, and a hub with junior-heavy benches will look worse until trained." />
       {[...new Set(hubs.map((h) => h.city))].map((c) => (
         <section key={c} className="mb-6">
           <div className="mb-3 flex flex-wrap items-baseline gap-3"><h2 className="text-[15px] font-medium">{c}</h2><span className="text-[12px] text-mute">{hubs.filter((h) => h.city === c).reduce((a, h) => a + h.scooters, 0)} scooters · {hubs.filter((h) => h.city === c).length} hubs</span></div>
@@ -17,7 +17,7 @@ export default async function Ops() {
             {hubs.filter((h) => h.city === c).map((h) => (
               <Card key={h.id} hover>
                 <div className="text-[14px] font-medium">{h.name}</div><div className="text-[11px] text-mute">{h.scooters} scooters · {h.bays} bays</div>
-                <div className="mt-2 flex flex-wrap gap-1.5">{h.areas.map((a: string) => <span key={a} className="rounded-full border border-line bg-white/[0.03] px-2 py-0.5 text-[10.5px] text-[#c5cfdd]">{a}</span>)}</div>
+                <div className="mt-2 flex flex-wrap gap-1.5">{h.areas.map((a: string) => <span key={a} className="rounded-full border border-line bg-white/[0.03] px-2 py-0.5 text-[10.5px] text-[#d6d0c2]">{a}</span>)}</div>
                 <div className="mt-3 flex items-center gap-3"><Ring value={h.avgHealth} size={56} stroke={5} label="health" />
                   <div className="text-[12px] text-mute"><div><b className="text-white">{h.rented}</b> on rent · <b className="text-white">{h.ready}</b> ready</div><div><b className="text-amber">{h.down}</b> in workshop · <b className="text-red">{h.hold}</b> hold</div></div></div>
                 <div className="mt-3 space-y-1 text-[11.5px] text-mute">

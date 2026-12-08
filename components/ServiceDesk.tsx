@@ -17,7 +17,7 @@ const SAMPLES = [
   ["Quick fix, no ride", "Rider says brake feels weak again. Re-adjusted cable, nothing replaced. Did not do test ride, rider waiting."],
 ];
 const toneBox = { bad: "border-red/40 bg-red/5", warn: "border-amber/40 bg-amber/5", info: "border-cyan/30 bg-cyan/5", good: "border-mint/40 bg-mint/5" } as const;
-const field = "w-full rounded-lg border border-line bg-[#0b0f16] px-3 py-2 text-[13px] outline-none focus:border-lime/60";
+const field = "w-full rounded-lg border border-line bg-[#121110] px-3 py-2 text-[13px] outline-none focus:border-brand/60";
 
 export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScooter[]; mechs: DeskMech[]; initial?: string }) {
   const [sid, setSid] = useState(initial && scooters.some((s) => s.id === initial) ? initial : scooters.find((s) => s.gate !== "READY")?.id ?? scooters[0].id);
@@ -73,7 +73,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
       {/* LEFT: input */}
       <div className="space-y-4">
         <div className="glass p-5">
-          <div className="mb-3 text-[12px] uppercase tracking-[0.14em] text-[#c5cfdd]">1 · Scooter</div>
+          <div className="mb-3 text-[12px] uppercase tracking-[0.14em] text-[#d6d0c2]">1 · Scooter</div>
           <input list="scooter-list" value={sid} onChange={(e) => scooters.some((s) => s.id === e.target.value.toUpperCase()) && setSid(e.target.value.toUpperCase())} className={field} placeholder="Type SC-0001 … or scan" />
           <datalist id="scooter-list">{scooters.map((s) => <option key={s.id} value={s.id}>{s.reg} · {s.hub}</option>)}</datalist>
           <div className="mt-3 flex items-center gap-4 rounded-xl border border-line bg-white/[0.03] p-3">
@@ -88,16 +88,16 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
         </div>
 
         <div className="glass p-5">
-          <div className="mb-3 flex items-center justify-between"><div className="text-[12px] uppercase tracking-[0.14em] text-[#c5cfdd]">2 · Service note (type, dictate, or paste)</div>
-            <button onClick={mic} className={cx("rounded-full border px-3 py-1 text-[12px]", listening ? "border-red bg-red/10 text-red" : "border-line text-[#c5cfdd] hover:border-lime/50")}>{listening ? "● listening – tap to stop" : "🎙 Dictate"}</button></div>
+          <div className="mb-3 flex items-center justify-between"><div className="text-[12px] uppercase tracking-[0.14em] text-[#d6d0c2]">2 · Service note (type, dictate, or paste)</div>
+            <button onClick={mic} className={cx("rounded-full border px-3 py-1 text-[12px]", listening ? "border-red bg-red/10 text-red" : "border-line text-[#d6d0c2] hover:border-brand/50")}>{listening ? "● listening – tap to stop" : "🎙 Dictate"}</button></div>
           <textarea value={note} onChange={(e) => setNote(e.target.value)} rows={6} className={cx(field, "resize-y leading-relaxed")} placeholder="e.g. Rear brake spongy. Replaced brake pads, bled cable, 35 min. Test ride ok." />
-          <div className="mt-3 flex flex-wrap gap-2">{SAMPLES.map(([l, t]) => <button key={l} onClick={() => setNote(t)} className="rounded-full border border-line px-3 py-1 text-[11.5px] text-mute hover:border-lime/40 hover:text-lime">{l}</button>)}</div>
+          <div className="mt-3 flex flex-wrap gap-2">{SAMPLES.map(([l, t]) => <button key={l} onClick={() => setNote(t)} className="rounded-full border border-line px-3 py-1 text-[11.5px] text-mute hover:border-brand/40 hover:text-brand">{l}</button>)}</div>
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            <label className="cursor-pointer rounded-full border border-line px-4 py-2 text-[12.5px] text-[#c5cfdd] hover:border-lime/50">📷 Add photos<input type="file" accept="image/*" capture="environment" multiple className="hidden" onChange={(e) => setPhotos(Array.from(e.target.files ?? []).map((f) => URL.createObjectURL(f)))} /></label>
+            <label className="cursor-pointer rounded-full border border-line px-4 py-2 text-[12.5px] text-[#d6d0c2] hover:border-brand/50">📷 Add photos<input type="file" accept="image/*" capture="environment" multiple className="hidden" onChange={(e) => setPhotos(Array.from(e.target.files ?? []).map((f) => URL.createObjectURL(f)))} /></label>
             {photos.map((p, i) => /* eslint-disable-next-line @next/next/no-img-element */ <img key={i} src={p} alt="" className="h-11 w-11 rounded-lg border border-line object-cover" />)}
             <span className="text-[11px] text-mute">Demo: photos are counted on the record, not uploaded (blob storage is v2).</span>
           </div>
-          <button disabled={busy || note.trim().length < 3} onClick={run} className="mt-5 w-full rounded-xl bg-lime px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110 disabled:opacity-40">{busy && !res ? "Agent reading the note…" : "Run Service-Log Agent →"}</button>
+          <button disabled={busy || note.trim().length < 3} onClick={run} className="mt-5 w-full rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-ink transition hover:brightness-110 disabled:opacity-40">{busy && !res ? "Agent reading the note…" : "Run Service-Log Agent →"}</button>
           {err && <div className="mt-3 rounded-lg border border-red/40 bg-red/10 px-3 py-2 text-[12.5px] text-red">{err}</div>}
         </div>
       </div>
@@ -106,7 +106,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
       <div className="space-y-4">
         {!res && (
           <div className="glass grid min-h-[420px] place-items-center p-8 text-center">
-            <div className="max-w-md"><div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-lime/40 bg-lime/10 text-2xl">🤖</div>
+            <div className="max-w-md"><div className="mx-auto mb-4 grid h-14 w-14 place-items-center rounded-2xl border border-brand/40 bg-brand/10 text-2xl">🤖</div>
               <div className="text-lg font-medium">The agent turns a note into a health-card entry</div>
               <ul className="mt-4 space-y-2 text-left text-[13px] text-mute">
                 <li>① Extracts category, parts, labour, test-ride from free text (English / Hindi / Hinglish)</li>
@@ -136,7 +136,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
             </div>
             <div>
               <div className="mb-2 flex items-center justify-between text-[11.5px] text-mute"><span>Parts (priced from catalogue) — enter the new part’s batch from its sticker</span>
-                <select className="rounded-md border border-line bg-[#0b0f16] px-2 py-1 text-[11.5px]" value="" onChange={(e) => e.target.value && addPart(e.target.value)}><option value="">+ add part</option>{PARTS.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}</select></div>
+                <select className="rounded-md border border-line bg-[#121110] px-2 py-1 text-[11.5px]" value="" onChange={(e) => e.target.value && addPart(e.target.value)}><option value="">+ add part</option>{PARTS.map((p) => <option key={p.code} value={p.code}>{p.name}</option>)}</select></div>
               {lines.length === 0 && <div className="rounded-lg border border-dashed border-line px-3 py-3 text-[12px] text-mute">No parts replaced.</div>}
               {lines.map((l, i) => (
                 <div key={l.code} className="mb-2 grid grid-cols-[1fr_58px_130px_70px_24px] items-center gap-2 text-[12.5px]">
@@ -151,8 +151,8 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
             <div className="grid gap-3 sm:grid-cols-4">
               <label className="text-[11.5px] text-mute">Labour (min)<input type="number" className={cx(field, "mt-1")} value={d.laborMin} onChange={(e) => setD({ ...d, laborMin: e.target.value })} /></label>
               <label className="text-[11.5px] text-mute">Odometer (km)<input type="number" className={cx(field, "mt-1")} value={odo} onChange={(e) => setOdo(Number(e.target.value))} /></label>
-              <label className="flex items-end gap-2 pb-2 text-[12.5px]"><input type="checkbox" className="accent-lime" checked={d.testRide} onChange={(e) => setD({ ...d, testRide: e.target.checked })} />Test ride done</label>
-              <div className="text-right"><div className="text-[11px] text-mute">Total</div><div className="num text-2xl font-semibold text-lime">₹{cost.toLocaleString("en-IN")}</div></div>
+              <label className="flex items-end gap-2 pb-2 text-[12.5px]"><input type="checkbox" className="accent-brand" checked={d.testRide} onChange={(e) => setD({ ...d, testRide: e.target.checked })} />Test ride done</label>
+              <div className="text-right"><div className="text-[11px] text-mute">Total</div><div className="num text-2xl font-semibold text-brand">₹{cost.toLocaleString("en-IN")}</div></div>
             </div>
             <div className="space-y-2">{res.flags.map((f, i) => <div key={i} className={cx("rounded-lg border px-3 py-2 text-[12.5px]", toneBox[f.level])}><b>{f.title}</b><div className="mt-0.5 text-mute">{f.detail}</div></div>)}{res.flags.length === 0 && <div className={cx("rounded-lg border px-3 py-2 text-[12.5px]", toneBox.good)}><b>No history conflicts</b><div className="text-mute">No repeat, no recently replaced part, no risky batch.</div></div>}</div>
             <div className="rounded-xl border border-line bg-white/[0.03] p-3">
@@ -162,7 +162,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
                 <div><div className="mb-1 text-mute">After (replaced parts reset)</div>{res.outlook.map((b) => <div key={b.name} className="flex justify-between"><span>{b.name}</span><span className="num">{Math.round(b.p14 * 100)}%</span></div>)}</div>
               </div>
             </div>
-            <button disabled={busy || (d.kind !== "PM" && !signer)} onClick={commit} className="w-full rounded-xl bg-lime px-5 py-3 text-sm font-semibold text-ink hover:brightness-110 disabled:opacity-40">{busy ? "Saving…" : d.kind !== "PM" && !signer ? "Select a senior sign-off to commit" : "Sign & commit to health card"}</button>
+            <button disabled={busy || (d.kind !== "PM" && !signer)} onClick={commit} className="w-full rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-ink hover:brightness-110 disabled:opacity-40">{busy ? "Saving…" : d.kind !== "PM" && !signer ? "Select a senior sign-off to commit" : "Sign & commit to health card"}</button>
           </div>
         )}
         {done && (
@@ -170,7 +170,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
             <div className="mx-auto mb-3 grid h-14 w-14 place-items-center rounded-full bg-mint/15 text-2xl text-mint">✓</div>
             <div className="text-xl font-medium">Committed as {done.eventId}</div>
             <div className="mt-2 text-[13px] text-mute">Cost ₹{done.cost.toLocaleString("en-IN")} · scooter status → <b className="text-white">{done.status.replace("_", " ")}</b>{done.repeatOf && <> · flagged as repeat of <b className="text-red">{done.repeatOf}</b></>}</div>
-            <div className="mt-5 flex justify-center gap-3"><Link href={`/scooters/${sid}`} className="rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-ink">Open updated health card →</Link><button onClick={() => { setDone(null); setRes(null); setNote(""); }} className="rounded-full border border-line px-5 py-2.5 text-sm">Log another</button></div>
+            <div className="mt-5 flex justify-center gap-3"><Link href={`/scooters/${sid}`} className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink">Open updated health card →</Link><button onClick={() => { setDone(null); setRes(null); setNote(""); }} className="rounded-full border border-line px-5 py-2.5 text-sm">Log another</button></div>
           </div>
         )}
       </div>

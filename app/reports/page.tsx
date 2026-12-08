@@ -35,11 +35,11 @@ export default async function Reports() {
       <PageHead eyebrow="Leadership · Reports & exports" title="Everything exportable, one click to leadership" sub="CSV for analysts, a printable brief for the leadership deck, and a ready-to-send summary. Automatic email delivery needs an SMTP / Slack integration (v2); today it is download-and-send." />
       <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {EXPORTS.map(([k, t, d, who]) => (
-          <Card key={k} hover className="flex flex-col"><div className="text-[11px] uppercase tracking-[0.18em] text-lime/80">{who}</div><div className="mt-1.5 text-[16px] font-medium">{t}</div><p className="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-mute">{d}</p>
-            <a href={`/api/export/${k}`} className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-lime/40 px-4 py-2 text-[13px] text-lime hover:bg-lime/10">↓ Download CSV</a></Card>
+          <Card key={k} hover className="flex flex-col"><div className="text-[11px] uppercase tracking-[0.18em] text-brand/80">{who}</div><div className="mt-1.5 text-[16px] font-medium">{t}</div><p className="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-mute">{d}</p>
+            <a href={`/api/export/${k}`} className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-brand/40 px-4 py-2 text-[13px] text-brand hover:bg-brand/10">↓ Download CSV</a></Card>
         ))}
-        <Card hover className="flex flex-col border-lime/30"><div className="text-[11px] uppercase tracking-[0.18em] text-lime/80">Leadership</div><div className="mt-1.5 text-[16px] font-medium">Leadership brief (print / PDF)</div><p className="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-mute">One-page brief with KPIs, alerts and decisions needed. Use the browser’s “Save as PDF”.</p>
-          <Link href="/reports/brief" className="mt-4 inline-flex w-fit rounded-full bg-lime px-4 py-2 text-[13px] font-semibold text-ink">Open brief →</Link></Card>
+        <Card hover className="flex flex-col border-brand/30"><div className="text-[11px] uppercase tracking-[0.18em] text-brand/80">Leadership</div><div className="mt-1.5 text-[16px] font-medium">Leadership brief (print / PDF)</div><p className="mt-1.5 flex-1 text-[12.5px] leading-relaxed text-mute">One-page brief with KPIs, alerts and decisions needed. Use the browser’s “Save as PDF”.</p>
+          <Link href="/reports/brief" className="mt-4 inline-flex w-fit rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-ink">Open brief →</Link></Card>
       </div>
       <ReportActions summary={summary} />
     </div>

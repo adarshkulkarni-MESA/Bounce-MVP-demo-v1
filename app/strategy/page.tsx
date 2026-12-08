@@ -36,18 +36,18 @@ const FE: [string, string, string, "they" | "us" | "parity" | "gap-hw"][] = [
 export default function Strategy() {
   return (
     <div>
-      <PageHead eyebrow="Leadership · Strategy & gaps" title="Is the idea good? Where is the real gap? What else to build?" sub="Straight answers: a defended core, the honest limits, gap tables against the FleetOS inventory and FleetEase.ai, and the five ideas worth exploring with capital and ROI on the table." />
+      <PageHead eyebrow="Case study · ROI & competitors" title="Is the idea good? Where is the real gap? What else to build?" sub="Straight answers: a defended core, the honest limits, gap tables against the FleetOS inventory and FleetEase.ai, and the five ideas worth exploring with capital and ROI on the table." />
 
       <section className="mb-8 grid gap-4 lg:grid-cols-2">
         <Card><CardTitle>Defending your idea</CardTitle>
-          <div className="space-y-3 text-[13.5px] leading-relaxed text-[#c5cfdd]">
+          <div className="space-y-3 text-[13.5px] leading-relaxed text-[#d6d0c2]">
             <p><b className="text-white">The core is right.</b> A scooter that comes back 1–2 days after service is not a “new” problem. It is a missing memory: no record of what was done, which part batch went in, whether it was test-ridden, or what the rider felt. A lifetime health card is the minimum data layer for any maintenance AI.</p>
             <p><b className="text-white">Why it fits Bounce.</b> Bounce makes its own scooters and runs the hubs, so it owns design, parts and workshop, which a pure rental company or a third-party garage cannot. Breakdowns idle an asset and push a gig rider to leave, the exact failure mode in the 15k → 50k plan.</p>
             <p><b className="text-white">Why an agent, not a form.</b> Mechanics will not fill 20 fields on a phone at 8 pm. Voice or a two-line note, structured and checked by an agent, is the only version that survives contact with the bench.</p>
           </div>
         </Card>
         <Card><CardTitle>The realistic feedback</CardTitle>
-          <div className="space-y-3 text-[13.5px] leading-relaxed text-[#c5cfdd]">
+          <div className="space-y-3 text-[13.5px] leading-relaxed text-[#d6d0c2]">
             <p>• <b className="text-white">The card is not the moat; capture discipline is.</b> If 30% of jobs are logged late or vaguely, predictions are noise. Success metric #1 is “% of jobs logged with parts + batch + test ride”, not model accuracy.</p>
             <p>• <b className="text-white">Do not lead with ML.</b> With no history, start with PM rules + a transparent hazard model (this demo). Switch on ML only after ~8 weeks of clean logs beat the baseline in a back-test.</p>
             <p>• <b className="text-white">The first win is behavioural, not predictive:</b> test-ride gate, repeat-repair root-cause, batch tracing. Those cut bounce-backs in weeks, before any model matters.</p>
@@ -72,9 +72,9 @@ export default function Strategy() {
         <div className="glass mt-4 overflow-x-auto p-0"><table className="bx"><thead><tr><th>Capability</th><th>FleetEase.ai (public claims)</th><th>This tool</th><th>Edge</th></tr></thead>
           <tbody>{FE.map(([a, b, c, t]) => <tr key={a}><td className="font-medium">{a}</td><td className="text-[12.5px] text-mute">{b}</td><td className="text-[12.5px]">{c}</td><td><Pill tone={t === "us" ? "good" : t === "they" ? "bad" : t === "gap-hw" ? "warn" : "default"}>{t === "us" ? "ours" : t === "they" ? "theirs" : t === "gap-hw" ? "needs hardware" : "parity"}</Pill></td></tr>)}</tbody></table></div>
         <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <Card><CardTitle>Are they the same product?</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]">Same category, different centre of gravity. FleetEase.ai is breadth: telematics, trips, payments and settlements for many operators. This tool is depth: the workshop memory behind every scooter, so the same fault is not fixed twice. They overlap on dashboards and “predictive maintenance” wording.</p></Card>
-          <Card><CardTitle>Can we build the same things?</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]"><b className="text-white">Software-only parts: yes</b> (dashboards, per-vehicle P&L, maintenance scheduling, settlements, vendor workflows), in weeks. <b className="text-white">Hardware-dependent parts</b> (live GPS, driver behaviour, battery optimisation) need devices or a vehicle-data feed. Because Bounce builds its own scooters, it can read controller and battery data natively, which a fleet operator buying third-party vehicles cannot.</p></Card>
-          <Card><CardTitle>What I recommend</CardTitle><p className="text-[13px] leading-relaxed text-[#c5cfdd]">Do not clone their breadth. Win on service quality and parts intelligence first, then add telematics as an input to the same risk model (it improves predictions, which is where their “predictive” claim needs data). Also weigh the strategic risk: running Bounce’s service, parts and rider data on a competitor’s platform is a poor trade.</p></Card>
+          <Card><CardTitle>Are they the same product?</CardTitle><p className="text-[13px] leading-relaxed text-[#d6d0c2]">Same category, different centre of gravity. FleetEase.ai is breadth: telematics, trips, payments and settlements for many operators. This tool is depth: the workshop memory behind every scooter, so the same fault is not fixed twice. They overlap on dashboards and “predictive maintenance” wording.</p></Card>
+          <Card><CardTitle>Can we build the same things?</CardTitle><p className="text-[13px] leading-relaxed text-[#d6d0c2]"><b className="text-white">Software-only parts: yes</b> (dashboards, per-vehicle P&L, maintenance scheduling, settlements, vendor workflows), in weeks. <b className="text-white">Hardware-dependent parts</b> (live GPS, driver behaviour, battery optimisation) need devices or a vehicle-data feed. Because Bounce builds its own scooters, it can read controller and battery data natively, which a fleet operator buying third-party vehicles cannot.</p></Card>
+          <Card><CardTitle>What I recommend</CardTitle><p className="text-[13px] leading-relaxed text-[#d6d0c2]">Do not clone their breadth. Win on service quality and parts intelligence first, then add telematics as an input to the same risk model (it improves predictions, which is where their “predictive” claim needs data). Also weigh the strategic risk: running Bounce’s service, parts and rider data on a competitor’s platform is a poor trade.</p></Card>
         </div>
       </section>
 
@@ -86,14 +86,14 @@ export default function Strategy() {
 
       <section className="mb-4 grid gap-4 md:grid-cols-2">
         <Card><CardTitle>Recommended sequence</CardTitle>
-          <ol className="list-decimal space-y-2 pl-5 text-[13.5px] text-[#c5cfdd]">
+          <ol className="list-decimal space-y-2 pl-5 text-[13.5px] text-[#d6d0c2]">
             <li><b className="text-white">Weeks 0–6:</b> #1 Health Card + agent in 2 hubs (A/B by bay). In parallel #4 Care Agent in shadow mode.</li>
             <li><b className="text-white">Weeks 6–14:</b> read the pilot. Scale #1 if bounce-back falls; start #5 geo-experiment on rental data.</li>
             <li><b className="text-white">Months 4–8:</b> #3 Workshop Optimizer once ≥ 8 weeks of structured logs exist.</li>
             <li><b className="text-white">Months 6+:</b> #2 Churn Early-Warning, when #1/#4 have removed the service and support causes and the fleet is nearer 25k, where its payback drops under a year.</li>
           </ol></Card>
         <Card><CardTitle>What I would not build yet</CardTitle>
-          <ul className="list-disc space-y-2 pl-5 text-[13.5px] text-[#c5cfdd]">
+          <ul className="list-disc space-y-2 pl-5 text-[13.5px] text-[#d6d0c2]">
             <li>Telematics-based battery prognostics: needs data Bounce may not collect, and the swap model hides pack history.</li>
             <li>Computer-vision damage grading: valuable, but inferior ROI until handover photos exist (the photo option here starts that dataset).</li>
             <li>Fully autonomous dispatch / pricing: wait for utilization data from #5.</li>

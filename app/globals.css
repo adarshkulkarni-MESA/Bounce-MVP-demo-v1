@@ -3,30 +3,30 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --color-ink: #06080c;
-  --color-panel: #0b0f16;
+  --color-ink: #0a0908;
+  --color-panel: #121110;
   --color-line: rgba(255, 255, 255, 0.09);
-  --color-mute: #8b97a8;
-  --color-lime: #c8ff2e;
+  --color-mute: #9b958a;
+  --color-brand: #ffd60a;
   --color-cyan: #3de0ff;
-  --color-amber: #ffb020;
+  --color-amber: #ff8f3a;
   --color-red: #ff4d5e;
   --color-mint: #34f5a0;
 }
 
 :root { color-scheme: dark; }
-html, body { background: #06080c; color: #eaf0f7; }
+html, body { background: #0a0908; color: #f6f1e6; }
 body {
   font-family: var(--font-sans);
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(200, 255, 46, 0.09), transparent 60%),
-    radial-gradient(900px 500px at -10% 20%, rgba(61, 224, 255, 0.07), transparent 60%),
-    #06080c;
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 214, 10, 0.09), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(255, 143, 58, 0.06), transparent 60%),
+    #0a0908;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: rgba(200, 255, 46, 0.3); }
-* { scrollbar-width: thin; scrollbar-color: #232b3a transparent; }
+::selection { background: rgba(255, 214, 10, 0.3); }
+* { scrollbar-width: thin; scrollbar-color: #2e2a22 transparent; }
 
 .glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
@@ -36,13 +36,13 @@ body {
   border-radius: 20px;
 }
 .glass-hover { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
-.glass-hover:hover { transform: translateY(-2px); border-color: rgba(200, 255, 46, 0.35); box-shadow: 0 10px 40px -12px rgba(200, 255, 46, 0.25); }
+.glass-hover:hover { transform: translateY(-2px); border-color: rgba(255, 214, 10, 0.35); box-shadow: 0 10px 40px -12px rgba(255, 214, 10, 0.25); }
 .grid-bg {
   background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
   background-size: 44px 44px;
   mask-image: radial-gradient(ellipse at 50% 40%, #000 30%, transparent 75%);
 }
-.text-glow { text-shadow: 0 0 30px rgba(200, 255, 46, 0.35); }
+.text-glow { text-shadow: 0 0 30px rgba(255, 214, 10, 0.35); }
 .num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
 
 @keyframes bxspin { to { transform: rotate(-360deg); } }
@@ -65,10 +65,10 @@ body {
 .skeleton { background: linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.09) 37%, rgba(255,255,255,.04) 63%); background-size: 200% 100%; animation: shimmer 1.4s infinite; border-radius: 16px; }
 
 table.bx { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
-table.bx th { text-align: left; font-weight: 500; color: #8b97a8; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 12px; position: sticky; top: 0; background: #0b0f16; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
+table.bx th { text-align: left; font-weight: 500; color: #9b958a; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 12px; position: sticky; top: 0; background: #121110; z-index: 1; border-bottom: 1px solid rgba(255,255,255,.08); white-space: nowrap; }
 table.bx td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.05); vertical-align: middle; }
 table.bx tbody tr { transition: background .15s; }
-table.bx tbody tr:hover { background: rgba(200,255,46,.05); }
+table.bx tbody tr:hover { background: rgba(255,214,10,.05); }
 
 @media print {
   html, body { background: #fff !important; color: #111 !important; }

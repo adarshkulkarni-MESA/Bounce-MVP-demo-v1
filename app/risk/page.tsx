@@ -34,12 +34,12 @@ export default async function Risk() {
         <Card className="lg:col-span-3">
           <CardTitle hint="expected failures next 14 days">Hub × category heat map</CardTitle>
           <div className="overflow-x-auto"><table className="w-full text-[12px]"><thead><tr><th className="p-2 text-left font-normal text-mute" />{CATEGORIES.map((c) => <th key={c} className="p-2 text-center font-normal text-mute">{c.replace("Motor & Controller", "Motor/Ctrl")}</th>)}</tr></thead>
-            <tbody>{heat.map((h) => <tr key={h.hub.id}><td className="whitespace-nowrap p-2 text-[#dfe7f2]">{h.hub.name.replace(" Hub", "")}</td>{h.cells.map((v, i) => <td key={i} className="p-1"><div className="num grid h-10 place-items-center rounded-lg" style={{ background: `rgba(255,77,94,${0.06 + (v / maxCell) * 0.7})` }}>{v.toFixed(1)}</div></td>)}</tr>)}</tbody></table></div>
+            <tbody>{heat.map((h) => <tr key={h.hub.id}><td className="whitespace-nowrap p-2 text-[#ece6d8]">{h.hub.name.replace(" Hub", "")}</td>{h.cells.map((v, i) => <td key={i} className="p-1"><div className="num grid h-10 place-items-center rounded-lg" style={{ background: `rgba(255,77,94,${0.06 + (v / maxCell) * 0.7})` }}>{v.toFixed(1)}</div></td>)}</tr>)}</tbody></table></div>
         </Card>
         <Card className="lg:col-span-2">
           <CardTitle hint="scooters at ≥25% risk">Parts to pre-load, by hub</CardTitle>
           <div className="space-y-3 text-[12.5px]">
-            {hubs.map((h) => { const m = pre.get(h.id); const top = m ? [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4) : []; return <div key={h.id}><div className="mb-1 text-[#dfe7f2]">{h.name}</div><div className="flex flex-wrap gap-1.5">{top.length ? top.map(([c, n]) => <span key={c} className="rounded-md border border-line bg-white/[0.03] px-2 py-1">{PART_BY_CODE[c].name} <b className="num text-lime">×{n}</b></span>) : <span className="text-mute">nothing urgent</span>}</div></div>; })}
+            {hubs.map((h) => { const m = pre.get(h.id); const top = m ? [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4) : []; return <div key={h.id}><div className="mb-1 text-[#ece6d8]">{h.name}</div><div className="flex flex-wrap gap-1.5">{top.length ? top.map(([c, n]) => <span key={c} className="rounded-md border border-line bg-white/[0.03] px-2 py-1">{PART_BY_CODE[c].name} <b className="num text-brand">×{n}</b></span>) : <span className="text-mute">nothing urgent</span>}</div></div>; })}
           </div>
         </Card>
       </div>
@@ -48,16 +48,16 @@ export default async function Risk() {
         <CardTitle hint="top 14 by failure probability">Watchlist</CardTitle>
         <div className="overflow-x-auto"><table className="bx"><thead><tr><th>Scooter</th><th>Hub</th><th>Component at risk</th><th>P(fail, 14d)</th><th>Why</th><th>Action</th><th>Gate</th></tr></thead>
           <tbody>{watch.map((m) => { const r = m.risks[0]; return <tr key={m.s.id}>
-            <td><Link href={`/scooters/${m.s.id}`} className="font-medium hover:text-lime">{m.s.id}</Link><div className="text-[11px] text-mute">{m.s.reg_no}</div></td><td>{m.s.hub_name.replace(" Hub", "")}</td>
-            <td>{r.name}<div className="font-mono text-[10.5px] text-lime">{r.batch}</div></td>
-            <td><div className="flex items-center gap-2"><Ring value={r.p14 * 100} size={34} stroke={4} color={r.p14 >= 0.45 ? "#ff4d5e" : "#ffb020"} /></div></td>
+            <td><Link href={`/scooters/${m.s.id}`} className="font-medium hover:text-brand">{m.s.id}</Link><div className="text-[11px] text-mute">{m.s.reg_no}</div></td><td>{m.s.hub_name.replace(" Hub", "")}</td>
+            <td>{r.name}<div className="font-mono text-[10.5px] text-brand">{r.batch}</div></td>
+            <td><div className="flex items-center gap-2"><Ring value={r.p14 * 100} size={34} stroke={4} color={r.p14 >= 0.45 ? "#ff4d5e" : "#ff8f3a"} /></div></td>
             <td className="max-w-xs text-[11.5px] text-mute">{r.why.slice(0, 2).join(" · ")}</td><td className="max-w-[220px] text-[12px]">{r.action}</td><td><GateBadge g={m.gate} /></td></tr>; })}</tbody></table></div>
       </Card>
 
       <div className="grid gap-4 md:grid-cols-3">
         <Insight tone="warn" title="How to read the probabilities">A 40% means: out of 10 scooters in exactly this state, ~4 will need that part within 14 days. It prioritises the queue; it is not a promise about one bike.</Insight>
         <Insight tone="info" title="Model status: baseline v0">Transparent hazard model, not yet validated on real Bounce logs. Plan: 8 weeks of live capture → back-test on held-out weeks → switch on only if precision at the top decile beats the PM-schedule baseline.</Insight>
-        <Insight tone={lemons.length ? "bad" : "good"} title={`${lemons.length} lemons: decide, don’t keep repairing`}>{lemons.slice(0, 6).map((m) => <Link key={m.s.id} href={`/scooters/${m.s.id}`} className={cx("mr-2 text-lime hover:underline")}>{m.s.id}</Link>)}Root-cause, refurbish (new controller + harness) or retire. Cost-to-date is on each card.</Insight>
+        <Insight tone={lemons.length ? "bad" : "good"} title={`${lemons.length} lemons: decide, don’t keep repairing`}>{lemons.slice(0, 6).map((m) => <Link key={m.s.id} href={`/scooters/${m.s.id}`} className={cx("mr-2 text-brand hover:underline")}>{m.s.id}</Link>)}Root-cause, refurbish (new controller + harness) or retire. Cost-to-date is on each card.</Insight>
       </div>
     </div>
   );

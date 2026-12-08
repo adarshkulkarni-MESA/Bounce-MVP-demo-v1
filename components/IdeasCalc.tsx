@@ -16,9 +16,9 @@ export function IdeasCalc() {
     <div>
       <div className="glass mb-5 flex flex-wrap items-center gap-6 p-5">
         <div><div className="mb-1.5 text-[11px] uppercase tracking-[0.14em] text-mute">Fleet size</div>
-          <div className="flex gap-2">{[15000, 25000, 50000].map((f) => <button key={f} onClick={() => setFleet(f)} className={cx("rounded-full border px-4 py-1.5 text-[13px]", fleet === f ? "border-lime bg-lime text-ink font-semibold" : "border-line text-[#c5cfdd]")}>{(f / 1000).toFixed(0)}k</button>)}</div></div>
+          <div className="flex gap-2">{[15000, 25000, 50000].map((f) => <button key={f} onClick={() => setFleet(f)} className={cx("rounded-full border px-4 py-1.5 text-[13px]", fleet === f ? "border-brand bg-brand text-ink font-semibold" : "border-line text-[#d6d0c2]")}>{(f / 1000).toFixed(0)}k</button>)}</div></div>
         <div className="min-w-[220px] flex-1"><div className="mb-1.5 flex justify-between text-[11px] uppercase tracking-[0.14em] text-mute"><span>Benefit realisation (haircut)</span><b className="num text-white">{Math.round(haircut * 100)}%</b></div>
-          <input type="range" min={0.4} max={1} step={0.05} value={haircut} onChange={(e) => setHaircut(Number(e.target.value))} className="w-full accent-lime" /></div>
+          <input type="range" min={0.4} max={1} step={0.05} value={haircut} onChange={(e) => setHaircut(Number(e.target.value))} className="w-full accent-brand" /></div>
         <div className="grid grid-cols-4 gap-5 text-center text-[12px]">
           <Stat k="Total capex" v={L(total.capex)} /><Stat k="Net benefit / yr" v={L(total.net)} good /><Stat k="Payback" v={`${total.paybackMonths.toFixed(1)} mo`} /><Stat k="Year-1 net" v={L(total.year1)} good={total.year1 > 0} bad={total.year1 < 0} />
         </div>
@@ -28,7 +28,7 @@ export function IdeasCalc() {
         {ideas.map((i) => (
           <div key={i.id} className="glass overflow-hidden">
             <button onClick={() => setOpen(open === i.id ? null : i.id)} className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 p-5 text-left">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lime text-ink font-bold">{i.id}</span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-brand text-ink font-bold">{i.id}</span>
               <span className="min-w-[260px] flex-1"><span className="block text-[15px] font-medium">{i.name}</span><span className="block text-[12.5px] text-mute">{i.oneLine}</span></span>
               <Stat k="Capex" v={L(i.capexTotal)} /><Stat k="Net / yr" v={L(i.net)} good={i.net > 0} /><Stat k="Payback" v={isFinite(i.paybackMonths) ? `${i.paybackMonths.toFixed(1)} mo` : "never"} /><Stat k="Rank by payback" v={`#${rank.indexOf(i.id) + 1}`} />
               <span className={cx("rounded-full border px-2.5 py-0.5 text-[11px]", conf[i.confidence])}>{i.confidence} confidence</span>

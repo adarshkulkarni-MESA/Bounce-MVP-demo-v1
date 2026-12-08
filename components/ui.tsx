@@ -6,7 +6,7 @@ export function PageHead({ eyebrow, title, sub, right }: { eyebrow: string; titl
   return (
     <div className="rise mb-7 flex flex-wrap items-end justify-between gap-4">
       <div className="max-w-3xl">
-        <div className="mb-2 text-[11px] uppercase tracking-[0.3em] text-lime/90">{eyebrow}</div>
+        <div className="mb-2 text-[11px] uppercase tracking-[0.3em] text-brand/90">{eyebrow}</div>
         <h1 className="text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">{title}</h1>
         {sub && <p className="mt-3 text-[15px] leading-relaxed text-mute">{sub}</p>}
       </div>
@@ -22,7 +22,7 @@ export function Card({ children, className = "", hover = false }: { children: Re
 export function CardTitle({ children, hint }: { children: ReactNode; hint?: ReactNode }) {
   return (
     <div className="mb-4 flex items-baseline justify-between gap-3">
-      <h3 className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#c5cfdd]">{children}</h3>
+      <h3 className="text-[13px] font-medium uppercase tracking-[0.14em] text-[#d6d0c2]">{children}</h3>
       {hint && <span className="text-[11px] text-mute">{hint}</span>}
     </div>
   );
@@ -39,7 +39,7 @@ export function Kpi({ label, value, sub, tone = "default", delay = 0 }: { label:
   );
 }
 
-const gradeTone = { A: "text-mint border-mint/40 bg-mint/10", B: "text-lime border-lime/40 bg-lime/10", C: "text-amber border-amber/40 bg-amber/10", D: "text-red border-red/40 bg-red/10" } as const;
+const gradeTone = { A: "text-mint border-mint/40 bg-mint/10", B: "text-brand border-brand/40 bg-brand/10", C: "text-amber border-amber/40 bg-amber/10", D: "text-red border-red/40 bg-red/10" } as const;
 export const GradeBadge = ({ g, score }: { g: "A" | "B" | "C" | "D"; score?: number }) => (
   <span className={cx("num inline-flex items-center gap-1.5 rounded-lg border px-2 py-0.5 text-xs font-semibold", gradeTone[g])}>{g}{score !== undefined && <span className="font-normal opacity-80">{score}</span>}</span>
 );
@@ -51,12 +51,12 @@ const statusTone: Record<string, string> = { rented: "text-cyan border-cyan/30 b
 const statusLabel: Record<string, string> = { rented: "On rent", ready: "Ready", in_service: "In workshop", awaiting_parts: "Awaiting parts" };
 export const StatusBadge = ({ s }: { s: string }) => <span className={cx("inline-block rounded-full border px-2.5 py-0.5 text-[11px]", statusTone[s])}>{statusLabel[s] ?? s}</span>;
 export const Pill = ({ children, tone = "default" }: { children: ReactNode; tone?: "default" | "warn" | "bad" | "good" | "info" }) => (
-  <span className={cx("inline-block rounded-md border px-1.5 py-0.5 text-[11px]", { default: "border-line text-[#c5cfdd]", warn: "border-amber/40 text-amber bg-amber/10", bad: "border-red/40 text-red bg-red/10", good: "border-mint/40 text-mint bg-mint/10", info: "border-cyan/40 text-cyan bg-cyan/10" }[tone])}>{children}</span>
+  <span className={cx("inline-block rounded-md border px-1.5 py-0.5 text-[11px]", { default: "border-line text-[#d6d0c2]", warn: "border-amber/40 text-amber bg-amber/10", bad: "border-red/40 text-red bg-red/10", good: "border-mint/40 text-mint bg-mint/10", info: "border-cyan/40 text-cyan bg-cyan/10" }[tone])}>{children}</span>
 );
 
 export function Ring({ value, size = 96, stroke = 9, label, color }: { value: number; size?: number; stroke?: number; label?: ReactNode; color?: string }) {
   const r = (size - stroke) / 2, c = 2 * Math.PI * r;
-  const col = color ?? (value >= 85 ? "#34f5a0" : value >= 70 ? "#c8ff2e" : value >= 55 ? "#ffb020" : "#ff4d5e");
+  const col = color ?? (value >= 85 ? "#34f5a0" : value >= 70 ? "#ffd60a" : value >= 55 ? "#ff8f3a" : "#ff4d5e");
   return (
     <div className="relative" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
@@ -68,7 +68,7 @@ export function Ring({ value, size = 96, stroke = 9, label, color }: { value: nu
   );
 }
 
-export function Bar({ value, max = 100, color = "#c8ff2e", h = 6 }: { value: number; max?: number; color?: string; h?: number }) {
+export function Bar({ value, max = 100, color = "#ffd60a", h = 6 }: { value: number; max?: number; color?: string; h?: number }) {
   return (
     <div className="w-full overflow-hidden rounded-full bg-white/[0.07]" style={{ height: h }}>
       <div className="h-full rounded-full" style={{ width: `${Math.max(2, Math.min(100, (value / max) * 100))}%`, background: color }} />
@@ -77,7 +77,7 @@ export function Bar({ value, max = 100, color = "#c8ff2e", h = 6 }: { value: num
 }
 
 /** Column chart with optional second series line. data: [label, a, b?] */
-export function Columns({ data, height = 150, color = "#c8ff2e", line, unit = "" }: { data: { label: string; v: number; l?: number }[]; height?: number; color?: string; line?: string; unit?: string }) {
+export function Columns({ data, height = 150, color = "#ffd60a", line, unit = "" }: { data: { label: string; v: number; l?: number }[]; height?: number; color?: string; line?: string; unit?: string }) {
   const w = 600, pad = 24;
   const max = Math.max(1, ...data.map((d) => d.v), ...(line ? data.map((d) => d.l ?? 0) : [0])) * 1.12;
   const bw = (w - pad) / data.length;
@@ -87,20 +87,20 @@ export function Columns({ data, height = 150, color = "#c8ff2e", line, unit = ""
       {[0.25, 0.5, 0.75, 1].map((t) => <line key={t} x1={pad} x2={w} y1={height - 18 - t * (height - 30)} y2={height - 18 - t * (height - 30)} stroke="rgba(255,255,255,.06)" />)}
       {data.map((d, i) => {
         const bh = (d.v / max) * (height - 30);
-        return <g key={i}><rect x={pad + i * bw + bw * 0.18} y={height - 18 - bh} width={bw * 0.64} height={bh} rx={3} fill={color} opacity={0.85}><title>{`${d.label}: ${d.v}${unit}`}</title></rect>{i % Math.ceil(data.length / 7) === 0 && <text x={pad + i * bw + bw / 2} y={height - 4} textAnchor="middle" fontSize="10" fill="#8b97a8">{d.label}</text>}</g>;
+        return <g key={i}><rect x={pad + i * bw + bw * 0.18} y={height - 18 - bh} width={bw * 0.64} height={bh} rx={3} fill={color} opacity={0.85}><title>{`${d.label}: ${d.v}${unit}`}</title></rect>{i % Math.ceil(data.length / 7) === 0 && <text x={pad + i * bw + bw / 2} y={height - 4} textAnchor="middle" fontSize="10" fill="#9b958a">{d.label}</text>}</g>;
       })}
       {line && <polyline points={pts} fill="none" stroke={line} strokeWidth={2.2} strokeLinejoin="round" />}
     </svg>
   );
 }
 
-export function HBars({ rows, color = "#c8ff2e", fmt = (n: number) => String(n) }: { rows: { label: string; v: number; sub?: string }[]; color?: string; fmt?: (n: number) => string }) {
+export function HBars({ rows, color = "#ffd60a", fmt = (n: number) => String(n) }: { rows: { label: string; v: number; sub?: string }[]; color?: string; fmt?: (n: number) => string }) {
   const max = Math.max(1, ...rows.map((r) => r.v));
   return (
     <div className="space-y-3">
       {rows.map((r) => (
         <div key={r.label}>
-          <div className="mb-1 flex justify-between text-[12.5px]"><span>{r.label}{r.sub && <span className="ml-2 text-mute">{r.sub}</span>}</span><span className="num text-[#dfe7f2]">{fmt(r.v)}</span></div>
+          <div className="mb-1 flex justify-between text-[12.5px]"><span>{r.label}{r.sub && <span className="ml-2 text-mute">{r.sub}</span>}</span><span className="num text-[#ece6d8]">{fmt(r.v)}</span></div>
           <Bar value={r.v} max={max} color={color} />
         </div>
       ))}
