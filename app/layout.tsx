@@ -5,6 +5,7 @@ import "./globals.css";
 import { Shell } from "@/components/Shell";
 import { TransitionProvider } from "@/components/Transition";
 import { Intro } from "@/components/Intro";
+import { LiveTicker } from "@/components/LiveTicker";
 
 export const metadata: Metadata = {
   title: "Bounce HealthOS – Scooter Health Card (demo MVP)",
@@ -18,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <TransitionProvider>
           <Intro />
-          <Shell>{children}</Shell>
+          <Shell ticker={<LiveTicker />}>{children}</Shell>
         </TransitionProvider>
       </body>
     </html>

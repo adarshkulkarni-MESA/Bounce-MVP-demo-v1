@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CountUp } from "./CountUp";
 
 export const cx = (...a: (string | false | null | undefined)[]) => a.filter(Boolean).join(" ");
 
@@ -31,9 +32,9 @@ export function CardTitle({ children, hint }: { children: ReactNode; hint?: Reac
 export function Kpi({ label, value, sub, tone = "default", delay = 0 }: { label: string; value: ReactNode; sub?: ReactNode; tone?: "default" | "good" | "warn" | "bad"; delay?: number }) {
   const c = { default: "text-white", good: "text-mint", warn: "text-amber", bad: "text-red" }[tone];
   return (
-    <div className="glass rise p-4" style={{ animationDelay: `${delay}ms` }}>
+    <div className="glass tilt rise p-4" style={{ animationDelay: `${delay}ms` }}>
       <div className="text-[11px] uppercase tracking-[0.14em] text-mute">{label}</div>
-      <div className={cx("num mt-2 text-[28px] font-semibold leading-none tracking-tight", c)}>{value}</div>
+      <div className={cx("num mt-2 text-[28px] font-semibold leading-none tracking-tight", c)}><CountUp>{value}</CountUp></div>
       {sub && <div className="mt-2 text-[12px] leading-snug text-mute">{sub}</div>}
     </div>
   );

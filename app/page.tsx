@@ -38,16 +38,21 @@ export default async function Home() {
   return (
     <div>
       {/* HERO */}
-      <section className="glass relative mb-6 overflow-hidden px-6 pb-10 pt-8 lg:px-10">
+      <section className="glass relative mb-6 overflow-hidden px-6 pb-12 pt-10 lg:min-h-[560px] lg:px-12">
         <div className="grid-bg absolute inset-0 opacity-50" />
         <Skyline />
         <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1fr]">
           <div className="rise">
             <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-[11px] uppercase tracking-[0.25em] text-brand"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-brand" />Live · 200 scooters · {hubs.length} hubs · {new Set(hubs.map((h) => h.city)).size} cities</div>
-            <h1 className="text-4xl font-semibold leading-[1.04] tracking-tight sm:text-5xl xl:text-[3.5rem]">Every scooter.<br />Every part.<br /><span className="text-brand text-glow">Every fix — remembered.</span></h1>
+            <h1 className="text-[2.6rem] font-semibold leading-[1.02] tracking-[-0.03em] sm:text-5xl xl:text-[3.7rem]"><span className="grad-text">Every scooter.<br />Every part.</span><br /><span className="text-brand text-glow">Every fix — remembered.</span></h1>
             <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[#b5c0cf]">One lifetime <b className="text-white">health card</b> per scooter, filled by an <b className="text-white">AI service-log agent</b> straight from the mechanic’s note, so the next breakdown is predicted — not discovered by the rider.</p>
+            <div className="mt-6 grid max-w-xl grid-cols-3 gap-3">
+              {[{ k: "Fleet health", v: `${avgHealth}`, u: "/100", c: "text-brand" }, { k: "Ready to rent", v: `${gate("READY")}`, u: ` of ${n}`, c: "text-mint" }, { k: "Roadside risk 14d", v: `${Math.round(pAnySum)}`, u: " bikes", c: "text-red" }].map((x) => (
+                <div key={x.k} className="rounded-2xl border border-white/10 bg-black/30 px-3.5 py-3 backdrop-blur"><div className="text-[10px] uppercase tracking-[0.16em] text-mute">{x.k}</div><div className={`num mt-1 text-2xl font-semibold ${x.c}`}>{x.v}<span className="text-xs font-normal text-mute">{x.u}</span></div></div>
+              ))}
+            </div>
             <div className="mt-7 flex flex-wrap gap-3">
-              <SweepLink href="/service" label="Service Desk" className="rounded-full bg-brand px-5 py-2.5 text-sm font-semibold text-ink transition hover:brightness-110">Log a service with the agent →</SweepLink>
+              <SweepLink href="/service" label="Service Desk" className="rounded-full bg-brand px-6 py-3 text-sm font-semibold text-ink shadow-[0_10px_40px_-8px_rgba(255,214,10,0.7)] transition hover:-translate-y-0.5 hover:brightness-110">Log a service with the agent →</SweepLink>
               <SweepLink href={`/scooters/${star.s.id}`} label="Health Card" className="rounded-full border border-line px-5 py-2.5 text-sm text-white transition hover:border-brand/50">Open the riskiest scooter ({star.s.id})</SweepLink>
             </div>
           </div>
