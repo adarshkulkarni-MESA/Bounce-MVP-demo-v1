@@ -6,7 +6,7 @@ import { ReportActions } from "@/components/ReportActions";
 export const dynamic = "force-dynamic";
 
 const EXPORTS = [
-  ["fleet", "Fleet health snapshot", "200 scooters: status, health, grade, dispatch gate, top risk, lemon flag.", "Leadership · Ops"],
+  ["fleet", "Fleet health snapshot", "200 scooters: status, health, grade, dispatch gate, top risk, repeat-trouble flag.", "Leadership · Ops"],
   ["service", "Service ledger (90 days)", "Every job: symptom → diagnosis → action, parts + batches, mechanic, sign-off, test ride.", "Ops · Finance"],
   ["batches", "Supplier claim pack", "Batch early-failure index, excess failures, claim potential per batch.", "Procurement"],
   ["risk", "Risk watchlist", "Components with ≥20% failure probability in 14 days, with reasons and actions.", "Reliability"],

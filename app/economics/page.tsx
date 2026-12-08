@@ -52,7 +52,7 @@ export default async function Economics() {
 
       <Card className="p-0"><div className="px-5 pt-5"><CardTitle hint="lowest contribution after service">Scooters to review: repair, refurbish or retire</CardTitle></div>
         <div className="overflow-x-auto"><table className="bx"><thead><tr><th>Scooter</th><th>City · Area</th><th>Jobs (90d)</th><th>Repeats</th><th>Downtime days</th><th>Service spend</th><th>Contribution</th><th></th></tr></thead>
-          <tbody>{worst.map((r) => <tr key={r.id}><td><Link href={`/scooters/${r.id}`} className="font-medium hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg}</div></td><td>{r.city}<div className="text-[11px] text-mute">{r.area}</div></td><td className="num">{r.jobs}</td><td className="num">{r.repeats}</td><td className="num">{r.downDays.toFixed(1)}</td><td className="num">{inr(r.serviceCost)}</td><td className={`num ${r.contribution < 0 ? "text-red" : ""}`}>{inr(r.contribution)}</td><td>{r.lemon && <Pill tone="warn">lemon watch</Pill>}</td></tr>)}</tbody></table></div>
+          <tbody>{worst.map((r) => <tr key={r.id}><td><Link href={`/scooters/${r.id}`} className="font-medium hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg}</div></td><td>{r.city}<div className="text-[11px] text-mute">{r.area}</div></td><td className="num">{r.jobs}</td><td className="num">{r.repeats}</td><td className="num">{r.downDays.toFixed(1)}</td><td className="num">{inr(r.serviceCost)}</td><td className={`num ${r.contribution < 0 ? "text-red" : ""}`}>{inr(r.contribution)}</td><td>{r.lemon && <Pill tone="warn">repeat trouble</Pill>}</td></tr>)}</tbody></table></div>
       </Card>
     </div>
   );

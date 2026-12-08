@@ -93,7 +93,7 @@ export function modelScooter(opts: {
   const crit = risks.find((r) => SAFETY_CRITICAL.has(r.category) && r.p14 >= 0.45);
   if (crit) { gate = "HOLD"; gateWhy.push(`${crit.name}: ${Math.round(crit.p14 * 100)}% failure risk in ${HORIZON_DAYS}d (safety-critical)`); }
   if (opts.repeats30 >= 2) { gate = "HOLD"; gateWhy.push(`${opts.repeats30} repeat repairs in 30 days – root-cause review needed`); }
-  if (s.battery_soh < 75) { gate = "HOLD"; gateWhy.push(`Battery SOH ${s.battery_soh}% below 75% floor`); }
+  if (s.battery_soh < 75) { gate = "HOLD"; gateWhy.push(`Battery health ${s.battery_soh}% is below the 75% safe minimum`); }
   if (gate !== "HOLD") {
     const warn = risks.find((r) => r.p14 >= 0.3);
     if (warn) { gate = "CHECK"; gateWhy.push(`${warn.name}: ${Math.round(warn.p14 * 100)}% risk – inspect before dispatch`); }

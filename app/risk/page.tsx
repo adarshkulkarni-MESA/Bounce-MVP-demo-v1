@@ -26,8 +26,8 @@ export default async function Risk() {
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Kpi label="Likely roadside failures · 14d" value={Math.round(exp)} sub={`≈ ${lakh(exp * ROADSIDE_COST_INR)} if nothing is done`} tone="bad" />
         <Kpi label="Scooters with a ≥45% risk part" value={high.length} sub="fix at next hub visit" tone="warn" delay={60} />
-        <Kpi label="Lemon watchlist" value={lemons.length} sub="3+ repeats in 90d or repeated electronics swaps" tone="warn" delay={120} />
-        <Kpi label="On HOLD (do not dispatch)" value={M.filter((m) => m.gate === "HOLD").length} sub="safety-critical risk, repeats or SOH < 75%" tone="bad" delay={180} />
+        <Kpi label="Repeat-trouble scooters" value={lemons.length} sub="Fixed 3+ times in 90 days, or electronics replaced again and again" tone="warn" delay={120} />
+        <Kpi label="On HOLD (do not dispatch)" value={M.filter((m) => m.gate === "HOLD").length} sub="safety-critical risk, repeats or battery health below 75%" tone="bad" delay={180} />
       </div>
 
       <div className="mb-6 grid gap-4 lg:grid-cols-5">
@@ -57,7 +57,7 @@ export default async function Risk() {
       <div className="grid gap-4 md:grid-cols-3">
         <Insight tone="warn" title="How to read the probabilities">A 40% means: out of 10 scooters in exactly this state, ~4 will need that part within 14 days. It prioritises the queue; it is not a promise about one bike.</Insight>
         <Insight tone="info" title="Model status: baseline v0">Transparent hazard model, not yet validated on real Bounce logs. Plan: 8 weeks of live capture → back-test on held-out weeks → switch on only if precision at the top decile beats the PM-schedule baseline.</Insight>
-        <Insight tone={lemons.length ? "bad" : "good"} title={`${lemons.length} lemons: decide, don’t keep repairing`}>{lemons.slice(0, 6).map((m) => <Link key={m.s.id} href={`/scooters/${m.s.id}`} className={cx("mr-2 text-brand hover:underline")}>{m.s.id}</Link>)}Root-cause, refurbish (new controller + harness) or retire. Cost-to-date is on each card.</Insight>
+        <Insight tone={lemons.length ? "bad" : "good"} title={`${lemons.length} repeat-trouble scooters: decide, don’t keep repairing`}>{lemons.slice(0, 6).map((m) => <Link key={m.s.id} href={`/scooters/${m.s.id}`} className={cx("mr-2 text-brand hover:underline")}>{m.s.id}</Link>)}Root-cause, refurbish (new controller + harness) or retire. Cost-to-date is on each card.</Insight>
       </div>
     </div>
   );

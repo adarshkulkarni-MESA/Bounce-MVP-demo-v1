@@ -20,4 +20,5 @@ export const NAV: NavGroup[] = [
   { group: "Riders", items: [{ href: "/rider", label: "Rider App", desc: "The health card in the rider’s pocket", icon: "M8 2h8a2 2 0 012 2v16a2 2 0 01-2 2H8a2 2 0 01-2-2V4a2 2 0 012-2zm4 17h.01" }] },
 ];
 export const CASE_ITEM: NavItem = { href: "/strategy", label: "Case & ROI", desc: "Idea defence, competitors, top-5 ROI", icon: "M4 19V9m6 10V5m6 14v-7m4 7H2" };
+export const GLOSSARY_ITEM: NavItem = { href: "/glossary", label: "Glossary", desc: "Every term explained in plain English", icon: "M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2zM8 7h6M8 11h6" };
 export const CITIES = ["Bengaluru", "Mumbai", "Hyderabad", "Delhi"];

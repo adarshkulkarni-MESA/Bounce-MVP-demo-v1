@@ -59,17 +59,17 @@ export function FleetTable({ rows, hubs, initialCity = "all", initialQuery = "" 
         <select className={sel} value={model} onChange={(e) => { setModel(e.target.value); reset(); }}><option value="all">All models</option>{models.map((m) => <option key={m} value={m}>{m}</option>)}</select>
         <select className={sel} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}><option value="all">All statuses</option><option value="rented">On rent</option><option value="ready">Ready</option><option value="in_service">In workshop</option><option value="awaiting_parts">Awaiting parts</option></select>
         <select className={sel} value={gate} onChange={(e) => { setGate(e.target.value); reset(); }}><option value="all">All dispatch gates</option><option value="READY">READY</option><option value="CHECK">CHECK</option><option value="HOLD">HOLD</option></select>
-        <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-[13px]"><input type="checkbox" checked={lemon} onChange={(e) => { setLemon(e.target.checked); reset(); }} className="accent-brand" />Lemon watchlist</label>
+        <label title="Scooters fixed 3+ times in 90 days, or with electronics replaced again and again (a “lemon”)" className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-[13px]"><input type="checkbox" checked={lemon} onChange={(e) => { setLemon(e.target.checked); reset(); }} className="accent-brand" />Repeat-trouble only</label>
         <div className="ml-auto flex items-center gap-3 text-[12px] text-mute"><span className="num">{filtered.length} of {rows.length}</span><button onClick={exportCsv} className="rounded-lg border border-brand/40 px-3 py-2 text-[13px] text-brand hover:bg-brand/10">Export CSV</button></div>
       </div>
       <div className="glass overflow-hidden p-0">
         <div className="overflow-x-auto">
           <table className="bx">
-            <thead><tr>{th("id", "Scooter")}<th>City · Area</th><th>Rider</th><th>Status</th>{th("health", "Health")}<th>Gate</th>{th("topP", "Top risk (14d)")}{th("odo", "Odometer")}{th("soh", "Batt SOH")}<th>Last service</th></tr></thead>
+            <thead><tr>{th("id", "Scooter")}<th>City · Area</th><th>Rider</th><th>Status</th>{th("health", "Health")}<th>Gate</th>{th("topP", "Likely to fail next (14 days)")}{th("odo", "Km run")}{th("soh", "Battery health")}<th>Last service</th></tr></thead>
             <tbody>
               {view.map((r) => (
                 <tr key={r.id}>
-                  <td><Link href={`/scooters/${r.id}`} className="font-medium text-white hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg} · <span className="whitespace-nowrap">{r.model}</span>{r.lemon && <span className="ml-1.5 text-amber">● lemon</span>}</div></td>
+                  <td><Link href={`/scooters/${r.id}`} className="font-medium text-white hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg} · <span className="whitespace-nowrap">{r.model}</span>{r.lemon && <span className="ml-1.5 text-amber">● repeat trouble</span>}</div></td>
                   <td className="text-[#d6d0c2]">{r.city}<div className="text-[11px] text-mute">{r.area} · {r.hub}</div></td>
                   <td>{r.rider}<div className="text-[11px] text-mute">{r.platform}</div></td>
                   <td><StatusBadge s={r.status} /></td>

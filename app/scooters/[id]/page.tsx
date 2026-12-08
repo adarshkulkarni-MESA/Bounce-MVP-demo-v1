@@ -51,12 +51,12 @@ export default async function ScooterCard({ params }: { params: Promise<{ id: st
         <div className="grid-bg absolute inset-0 opacity-40" />
         <div className="relative grid items-center gap-6 lg:grid-cols-[1fr_1.05fr]">
           <div>
-            <div className="flex flex-wrap items-center gap-2"><StatusBadge s={s.status} /><GateBadge g={m.gate} /><GradeBadge g={m.grade} score={m.health} />{m.lemon && <span className="rounded-full border border-amber/40 bg-amber/10 px-2.5 py-0.5 text-[11px] text-amber">lemon watchlist</span>}</div>
+            <div className="flex flex-wrap items-center gap-2"><StatusBadge s={s.status} /><GateBadge g={m.gate} /><GradeBadge g={m.grade} score={m.health} />{m.lemon && <span className="rounded-full border border-amber/40 bg-amber/10 px-2.5 py-0.5 text-[11px] text-amber">repeat trouble</span>}</div>
             <h1 className="mt-3 text-4xl font-semibold tracking-tight">{s.id} <span className="text-mute">·</span> {s.reg_no}</h1>
             <div className="mt-1 text-sm text-mute">{s.model} · VIN {s.vin} · commissioned {fmtDate(s.commissioned_on)} ({m.ageDays} days)</div>
             <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] sm:grid-cols-3">
-              <Fact k="City · Area" v={`${s.city} · ${s.area}`} /><Fact k="Hub" v={s.hub_name} /><Fact k="Rider" v={s.rider_name ? `${s.rider_name} · ${s.platform}` : "unassigned"} /><Fact k="Odometer" v={`${s.odometer_km.toLocaleString("en-IN")} km`} />
-              <Fact k="Battery SOH" v={`${s.battery_soh}% · ${s.battery_cycles} cycles`} /><Fact k="Last service" v={s.last_service_at ? ago(s.last_service_at, fm.now) : "—"} /><Fact k="Lifetime service spend" v={`₹${totalCost.toLocaleString("en-IN")}`} />
+              <Fact k="City · Area" v={`${s.city} · ${s.area}`} /><Fact k="Hub" v={s.hub_name} /><Fact k="Rider" v={s.rider_name ? `${s.rider_name} · ${s.platform}` : "unassigned"} /><Fact k="Km run" v={`${s.odometer_km.toLocaleString("en-IN")} km`} />
+              <Fact k="Battery health" v={`${s.battery_soh}% · ${s.battery_cycles} cycles`} /><Fact k="Last service" v={s.last_service_at ? ago(s.last_service_at, fm.now) : "—"} /><Fact k="Lifetime service spend" v={`₹${totalCost.toLocaleString("en-IN")}`} />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-3">
               <div className="flex items-center gap-4 rounded-2xl border border-line bg-white/[0.03] p-3"><Ring value={m.health} size={84} label="health" /><div className="text-[12px] leading-relaxed text-mute">{m.gateWhy.length ? m.gateWhy.map((w, i) => <div key={i}>• {w}</div>) : <div>All release checks pass.</div>}</div></div>

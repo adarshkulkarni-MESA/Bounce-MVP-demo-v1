@@ -25,7 +25,7 @@ export default async function Home() {
   // hero scooter = the highest-risk scooter on the fleet
   const star = [...M].sort((a, b) => a.health - b.health)[0];
   const hot: Hot[] = star.risks.slice(0, 4).map((r) => ({ key: r.code, label: r.name, value: `${Math.round(r.p14 * 100)}% · 14d`, tone: r.p14 >= 0.45 ? "bad" : r.p14 >= 0.25 ? "warn" : "good", x: ANCHORS[r.category][0], y: ANCHORS[r.category][1] }));
-  hot.push({ key: "bat", label: "Battery SOH", value: `${star.s.battery_soh}%`, tone: star.s.battery_soh < 80 ? "warn" : "good", x: ANCHORS.Battery[0] - 30, y: ANCHORS.Battery[1] + 10 });
+  hot.push({ key: "bat", label: "Battery health", value: `${star.s.battery_soh}%`, tone: star.s.battery_soh < 80 ? "warn" : "good", x: ANCHORS.Battery[0] - 30, y: ANCHORS.Battery[1] + 10 });
 
   const hotBatches = batches.filter((b) => b.mult >= 1.8 && b.live > 0).slice(0, 3);
   const pastBatches = batches.filter((b) => b.mult >= 1.8 && b.live === 0).slice(0, 2);
@@ -84,7 +84,7 @@ export default async function Home() {
           <div className="space-y-2.5">
             {topBatch && <Insight tone="bad" title={`Batch ${topBatch.batch} (${topBatch.part}) is failing ${topBatch.mult.toFixed(1)}× faster`}>{topBatch.live} scooters carry it today · {topBatch.fails} of {topBatch.n} early units already failed. Recheck at next PM; raise supplier claim ({topBatch.part}).</Insight>}
             <Insight tone="warn" title={`${skipped.toFixed(0)}% of services skipped the test ride`}>Skipped test rides drive a disproportionate share of bounce-backs. Make the ride a release-gate, not a checkbox.</Insight>
-            <Insight tone="info" title={`${lemons.length} scooters on the lemon watchlist`}>3+ repeat repairs in 90 days or repeated electronics swaps. Decide: root-cause, refurbish or retire.</Insight>
+            <Insight tone="info" title={`${lemons.length} scooters keep coming back with the same trouble`}>Fixed 3+ times in 90 days, or electronics replaced again and again. Decide: find the real cause, rebuild it or retire it.</Insight>
             {pastBatches[0] && <Insight tone="good" title={`History pays: ${pastBatches[0].batch} was traced`}>Past batch with {pastBatches[0].mult.toFixed(1)}× early failures is now out of the field. Claim potential is under Parts & Suppliers.</Insight>}
           </div>
         </Card>

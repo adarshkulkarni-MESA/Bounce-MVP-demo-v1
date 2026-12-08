@@ -13,14 +13,14 @@ const GAPS: [string, string, string, string, "core" | "parity" | "strong"][] = [
   ["Supplier claim pack / warranty recovery", "No", "Batch early-failure index, excess failures, claim potential CSV", "Do they claim back from suppliers today?", "strong"],
   ["Rider-facing health badge + discomfort capture", "No (inventory is ops-only)", "Rider app preview: trust badge, one-tap report, auto-linked to last service", "Is rider voice connected to the vehicle record?", "strong"],
   ["Leadership exports & printable brief", "CSV at best", "7 CSVs, print brief, email-ready summary", "What can leadership download today?", "parity"],
-  ["Lifetime economics / lemon decisions", "Rare", "Lifetime spend per scooter, lemon watchlist (root-cause, refurbish or retire)", "Is cost-to-date per vehicle visible?", "strong"],
+  ["Lifetime economics / repair-or-retire decisions", "Rare", "Lifetime spend per scooter, repeat-trouble list (find the cause, rebuild or retire)", "Is cost-to-date per vehicle visible?", "strong"],
 ];
 
 const FE: [string, string, string, "they" | "us" | "parity" | "gap-hw"][] = [
   ["Unified fleet dashboard", "Yes: one view across vehicles, drivers, trips, vendors, batteries, payments", "Yes: command center, city & hub views, exports", "parity"],
   ["Live GPS tracking", "Yes (bundled hardware + SIM)", "No: needs IoT hardware or an OEM data feed", "gap-hw"],
   ["Predictive maintenance alerts", "Claimed; basis not published (appears sensor-driven)", "Explainable per-component risk from service history, parts and supplier batch; PM-aware. No sensor data yet", "parity"],
-  ["Battery optimisation", "Claimed", "Battery SOH and cycles tracked per scooter; no BMS-level optimisation", "gap-hw"],
+  ["Battery optimisation", "Claimed", "Battery health and charge cycles tracked per scooter; no BMS-level optimisation", "gap-hw"],
   ["Driver behaviour analytics", "Yes", "No: needs telematics", "gap-hw"],
   ["Automated dispatch, settlements, vendor workflows", "Yes", "Not built. Software-only, so buildable (rider payouts and settlements module)", "they"],
   ["Per-vehicle profit & loss", "Stated as a goal for operators", "Built in this version: Vehicle P&L tab (modelled)", "parity"],

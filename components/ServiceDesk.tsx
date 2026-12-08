@@ -150,7 +150,7 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
             </div>
             <div className="grid gap-3 sm:grid-cols-4">
               <label className="text-[11.5px] text-mute">Labour (min)<input type="number" className={cx(field, "mt-1")} value={d.laborMin} onChange={(e) => setD({ ...d, laborMin: e.target.value })} /></label>
-              <label className="text-[11.5px] text-mute">Odometer (km)<input type="number" className={cx(field, "mt-1")} value={odo} onChange={(e) => setOdo(Number(e.target.value))} /></label>
+              <label className="text-[11.5px] text-mute">Km run (odometer)<input type="number" className={cx(field, "mt-1")} value={odo} onChange={(e) => setOdo(Number(e.target.value))} /></label>
               <label className="flex items-end gap-2 pb-2 text-[12.5px]"><input type="checkbox" className="accent-brand" checked={d.testRide} onChange={(e) => setD({ ...d, testRide: e.target.checked })} />Test ride done</label>
               <div className="text-right"><div className="text-[11px] text-mute">Total</div><div className="num text-2xl font-semibold text-brand">₹{cost.toLocaleString("en-IN")}</div></div>
             </div>

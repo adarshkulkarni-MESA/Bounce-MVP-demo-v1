@@ -24,7 +24,7 @@ export default async function Brief() {
       <h2 className="mt-8 text-lg font-semibold">Alerts</h2>
       <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm">
         {live.map((b) => <li key={b.code + b.batch}><b>{b.part} batch {b.batch}</b> ({b.supplier}) fails <b>{b.mult.toFixed(1)}×</b> faster than catalogue; <b>{b.live}</b> scooters carry it. Recheck at next PM, claim from supplier.</li>)}
-        <li><b>{lemons.length}</b> scooters on the lemon watchlist (3+ repeat repairs in 90 days or repeated electronics swaps): decide root-cause, refurbish or retire.</li>
+        <li><b>{lemons.length}</b> scooters keep coming back with the same trouble (fixed 3+ times in 90 days, or electronics replaced again and again): decide whether to find the cause, rebuild or retire.</li>
         <li><b>{ov.ev.n ? ((ov.ev.skipped / ov.ev.n) * 100).toFixed(0) : 0}%</b> of services skipped the test ride; skipped rides drive bounce-backs.</li>
       </ul>
       <h2 className="mt-8 text-lg font-semibold">Hubs</h2>

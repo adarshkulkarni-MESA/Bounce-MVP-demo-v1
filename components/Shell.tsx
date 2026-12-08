@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { SweepLink, useSweep } from "./Transition";
 import { Ambient } from "./Ambient";
-import { CASE_ITEM, CITIES, NAV, type NavItem } from "./nav-data";
+import { CASE_ITEM, CITIES, GLOSSARY_ITEM, NAV, type NavItem } from "./nav-data";
 
 const Icon = ({ d, className = "h-[18px] w-[18px]" }: { d: string; className?: string }) => (
   <svg className={`shrink-0 ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round"><path d={d} /></svg>
@@ -26,7 +26,7 @@ function Palette({ open, onClose }: { open: boolean; onClose: () => void }) {
     const sc = t.match(/^(?:sc)?[-\s]?(\d{1,4})$/i);
     if (sc) { const id = `SC-${sc[1].padStart(4, "0")}`; out.push({ id: "sc", section: "Scooter", label: `Open health card ${id}`, hint: "Enter", icon: "M5 17a3 3 0 106 0 3 3 0 00-6 0zm8 0a3 3 0 106 0 3 3 0 00-6 0zM8 14l3-6h4l2 6", run: () => go(`/scooters/${id}`, "Health card") }); }
     else if (t.length > 1) out.push({ id: "search", section: "Search", label: `Search the fleet for “${t}”`, hint: "rider, area, reg no, risk…", icon: "M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-3.5-3.5", run: () => go(`/fleet?q=${encodeURIComponent(t)}`, "Fleet Inventory") });
-    const pages: NavItem[] = [...NAV.flatMap((g) => g.items), CASE_ITEM];
+    const pages: NavItem[] = [...NAV.flatMap((g) => g.items), CASE_ITEM, GLOSSARY_ITEM];
     for (const p of pages) out.push({ id: p.href, section: "Go to", label: p.label, hint: p.desc, icon: p.icon, run: () => go(p.href, p.label) });
     for (const c of CITIES) out.push({ id: `c-${c}`, section: "Cities", label: `${c} fleet`, hint: "filter Fleet Inventory", icon: "M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z", run: () => go(`/fleet?city=${encodeURIComponent(c)}`, c) });
     out.push({ id: "x1", section: "Export", label: "Download fleet health CSV", icon: "M12 3v12m0 0l-4-4m4 4l4-4M5 21h14", run: () => { window.location.href = "/api/export/fleet"; } });
@@ -179,7 +179,7 @@ export function Shell({ children, ticker }: { children: ReactNode; ticker?: Reac
         {mobile && (
           <motion.div className="fixed inset-0 z-[70] overflow-y-auto bg-[#0a0908]/97 px-5 pb-10 pt-5 backdrop-blur-xl lg:hidden" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }}>
             <div className="mb-5 flex items-center justify-between"><span className="text-[15px] font-semibold">Menu</span><button onClick={() => setMobile(false)} className="grid h-10 w-10 place-items-center rounded-xl border border-white/10" aria-label="Close"><svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>
-            {[...NAV, { group: "Case study", items: [CASE_ITEM] }].map((g) => (
+            {[...NAV, { group: "More", items: [CASE_ITEM, GLOSSARY_ITEM] }].map((g) => (
               <div key={g.group} className="mb-5">
                 <div className="mb-2 text-[10px] uppercase tracking-[0.22em] text-mute/70">{g.group}</div>
                 <div className="grid gap-2">
@@ -201,7 +201,7 @@ export function Shell({ children, ticker }: { children: ReactNode; ticker?: Reac
       <main className="relative mx-auto max-w-[1480px] px-4 pb-16 pt-[128px] sm:px-6 lg:px-8 lg:pt-[134px]">{children}</main>
       <footer className="no-print relative mx-auto flex max-w-[1480px] flex-wrap items-center justify-between gap-3 border-t border-white/[0.07] px-6 pb-10 pt-6 text-[11.5px] text-mute lg:px-8">
         <span><b className="text-[#ece6d8]">Synthetic demo data</b> · 200 scooters · 9 hubs · 4 cities · clock frozen at 7 Dec 2026 · not affiliated with Bounce</span>
-        <span className="flex items-center gap-4"><SweepLink href="/strategy" label="Case & ROI" className="hover:text-brand">Case study · ROI & competitors →</SweepLink><button onClick={() => setPal(true)} className="hover:text-brand">Press <kbd className="rounded border border-line px-1">⌘K</kbd> to jump anywhere</button></span>
+        <span className="flex items-center gap-4"><SweepLink href="/glossary" label="Glossary" className="hover:text-brand">Glossary: terms in plain English</SweepLink><SweepLink href="/strategy" label="Case & ROI" className="hover:text-brand">Case study · ROI & competitors →</SweepLink><button onClick={() => setPal(true)} className="hover:text-brand">Press <kbd className="rounded border border-line px-1">⌘K</kbd> to jump anywhere</button></span>
       </footer>
     </div>
   );
