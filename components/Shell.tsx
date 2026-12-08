@@ -59,8 +59,9 @@ export function Shell({ children }: { children: ReactNode }) {
   const Nav = (
     <nav className="flex h-full flex-col gap-4 overflow-y-auto px-4 py-5">
       <SweepLink href="/" label="Command Center" className="flex items-center gap-3 px-1">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-brand font-black text-ink shadow-[0_6px_24px_-6px_rgba(255,214,10,0.7)]">B</span>
-        <span className="leading-tight"><span className="block text-[15px] font-semibold">Bounce HealthOS</span><span className="block text-[10.5px] uppercase tracking-[0.2em] text-mute">Scooter health · demo</span></span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/bounce-logo.png" alt="Bounce Daily" width={48} height={48} className="h-12 w-12 shrink-0 drop-shadow-[0_6px_18px_rgba(226,46,50,0.35)]" />
+        <span className="leading-tight"><span className="block text-[15px] font-semibold">Bounce HealthOS</span><span className="block text-[10.5px] uppercase tracking-[0.16em] text-mute">Health card · demo</span></span>
       </SweepLink>
       <SweepLink href="/service" label="Service Desk" className="flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-[13.5px] font-semibold text-ink transition hover:brightness-110">
         <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg>Log a service
@@ -93,13 +94,14 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen lg:pl-[264px]">
+    <div className="app-root min-h-screen lg:pl-[264px]">
       <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-[264px] border-r border-line bg-[#0d0c0a]/85 backdrop-blur-xl lg:block">{Nav}</aside>
       <header className="no-print sticky top-0 z-40 flex items-center gap-3 border-b border-line bg-[#0a0908]/85 px-4 py-3 backdrop-blur-xl lg:hidden">
         <button className="grid h-9 w-9 place-items-center rounded-lg border border-line" onClick={() => setOpen(true)} aria-label="Menu">
           <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
-        <span className="grid h-7 w-7 place-items-center rounded-lg bg-brand text-[13px] font-black text-ink">B</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/bounce-logo.png" alt="Bounce Daily" width={32} height={32} className="h-8 w-8" />
         <span className="text-[14px] font-semibold">Bounce HealthOS</span>
       </header>
       {open && (

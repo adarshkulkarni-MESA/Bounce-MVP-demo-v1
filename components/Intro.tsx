@@ -35,7 +35,9 @@ export function Intro() {
             >
               <Scooter className="h-auto w-[min(70vw,400px)] drop-shadow-[0_20px_70px_rgba(255,214,10,0.4)]" />
             </motion.div>
-            <motion.h1 className="mt-4 text-center text-4xl font-semibold tracking-tight sm:text-6xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <motion.img src="/bounce-logo.png" alt="Bounce Daily" width={64} height={64} className="mt-3 h-16 w-16" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.5, type: "spring", stiffness: 200, damping: 12 }} />
+            <motion.h1 className="mt-2 text-center text-4xl font-semibold tracking-tight sm:text-6xl" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.6 }}>
               Bounce <span className="text-brand text-glow">HealthOS</span>
             </motion.h1>
             <motion.p className="mt-3 text-sm uppercase tracking-[0.35em] text-mute" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>

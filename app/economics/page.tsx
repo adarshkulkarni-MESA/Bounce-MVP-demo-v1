@@ -20,10 +20,11 @@ export default async function Economics() {
   const rows = await getVehiclePnL();
   const tot = rows.reduce((a, r) => ({ rev: a.rev + r.revenue, lost: a.lost + r.lostRent, cost: a.cost + r.serviceCost, con: a.con + r.contribution }), { rev: 0, lost: 0, cost: 0, con: 0 });
   const cities = group(rows, (r) => [r.city, `${r.city}`]);
+  const models = group(rows, (r) => [r.model, r.model]).sort((a, b) => a.key.localeCompare(b.key));
   const hubs = group(rows, (r) => [r.hub, r.city]).sort((a, b) => a.sub.localeCompare(b.sub));
   const worst = [...rows].sort((a, b) => a.contribution - b.contribution).slice(0, 12);
   const perDay = (a: Agg) => a.contrib / a.n / PNL_DAYS;
-  const maxPd = Math.max(...cities.map(perDay), ...hubs.map(perDay));
+  const maxPd = Math.max(...cities.map(perDay), ...hubs.map(perDay), ...models.map(perDay));
   return (
     <div>
       <PageHead eyebrow="Leadership · Vehicle P&L" title="What each scooter actually earns after it is serviced" sub={`Modelled for the last ${PNL_DAYS} days: ₹${RENT_INR_PER_DAY}/day rent × ${PNL_UTIL * 100}% utilisation × ${PNL_CONTRIB * 100}% margin before service, minus service spend from the ledger, minus the rent lost while a scooter sits in the workshop. Revenue and downtime are assumptions; service cost comes from the health-card ledger.`}
@@ -35,6 +36,10 @@ export default async function Economics() {
         <Kpi label="Contribution after service" value={lakh(tot.con)} sub={`${inr(tot.con / rows.length / PNL_DAYS)} per scooter per day`} tone="good" delay={0.15} />
       </div>
       <div className="mb-6"><Insight tone="info" title="Why this belongs next to the health card">Per-vehicle profit is the number leadership uses to decide repair, refurbish or retire. It only works if service cost and downtime are captured per scooter, which is exactly what the service-log agent records. Treat the rupee values as illustrative until replaced with Bounce’s billing and workshop-timestamp data.</Insight></div>
+
+      <Card className="mb-6 p-0"><div className="px-5 pt-5"><CardTitle hint="same rent assumed for all models: only service cost and downtime differ">By model (top speed)</CardTitle></div>
+        <div className="overflow-x-auto"><table className="bx"><thead><tr><th>Model</th><th>Scooters</th><th>Service spend / scooter</th><th>Rent lost / scooter</th><th>Contribution / scooter / day</th></tr></thead>
+          <tbody>{models.map((c) => <tr key={c.key}><td className="font-medium">{c.key}</td><td className="num">{c.n}</td><td className="num">{inr(c.cost / c.n)}</td><td className="num">{inr(c.lost / c.n)}</td><td className="w-56"><div className="flex items-center gap-2"><Bar value={perDay(c)} max={maxPd} color="#ff8f3a" /><span className="num w-14 text-right text-[12px]">{inr(perDay(c))}</span></div></td></tr>)}</tbody></table></div></Card>
 
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
         <Card className="p-0"><div className="px-5 pt-5"><CardTitle hint="contribution / scooter / day">By city</CardTitle></div>

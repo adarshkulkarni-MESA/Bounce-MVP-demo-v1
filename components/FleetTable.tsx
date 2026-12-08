@@ -18,6 +18,8 @@ export function FleetTable({ rows, hubs, initialCity = "all", initialQuery = "" 
   const [hub, setHub] = useState("all");
   const areas = useMemo(() => [...new Set(rows.filter((r) => city === "all" || r.city === city).map((r) => r.area))].sort(), [rows, city]);
   const cityHubs = hubs.filter((h) => city === "all" || h.city === city);
+  const [model, setModel] = useState("all");
+  const models = useMemo(() => [...new Set(rows.map((r) => r.model))].sort(), [rows]);
   const [status, setStatus] = useState("all");
   const [gate, setGate] = useState("all");
   const [lemon, setLemon] = useState(false);
@@ -27,10 +29,10 @@ export function FleetTable({ rows, hubs, initialCity = "all", initialQuery = "" 
 
   const filtered = useMemo(() => {
     const t = qs.trim().toLowerCase();
-    const f = rows.filter((r) => (city === "all" || r.city === city) && (area === "all" || r.area === area) && (hub === "all" || r.hubId === hub) && (status === "all" || r.status === status) && (gate === "all" || r.gate === gate) && (!lemon || r.lemon)
-      && (!t || [r.id, r.reg, r.rider, r.topRisk, r.platform, r.area, r.city].some((x) => x.toLowerCase().includes(t))));
+    const f = rows.filter((r) => (city === "all" || r.city === city) && (area === "all" || r.area === area) && (hub === "all" || r.hubId === hub) && (model === "all" || r.model === model) && (status === "all" || r.status === status) && (gate === "all" || r.gate === gate) && (!lemon || r.lemon)
+      && (!t || [r.id, r.reg, r.rider, r.topRisk, r.platform, r.area, r.city, r.model].some((x) => x.toLowerCase().includes(t))));
     return f.sort((a, b) => ((a[sort.k] as any) > (b[sort.k] as any) ? 1 : -1) * sort.d);
-  }, [rows, qs, city, area, hub, status, gate, lemon, sort]);
+  }, [rows, qs, city, area, hub, model, status, gate, lemon, sort]);
   const pages = Math.ceil(filtered.length / PER);
   const view = filtered.slice(page * PER, page * PER + PER);
 
@@ -54,6 +56,7 @@ export function FleetTable({ rows, hubs, initialCity = "all", initialQuery = "" 
         <select className={sel} value={city} onChange={(e) => { setCity(e.target.value); setArea("all"); setHub("all"); reset(); }}><option value="all">All cities</option>{cities.map((c) => <option key={c} value={c}>{c}</option>)}</select>
         <select className={sel} value={area} onChange={(e) => { setArea(e.target.value); reset(); }}><option value="all">All areas</option>{areas.map((a) => <option key={a} value={a}>{a}</option>)}</select>
         <select className={sel} value={hub} onChange={(e) => { setHub(e.target.value); reset(); }}><option value="all">All hubs</option>{cityHubs.map((h) => <option key={h.id} value={h.id}>{h.name}</option>)}</select>
+        <select className={sel} value={model} onChange={(e) => { setModel(e.target.value); reset(); }}><option value="all">All models</option>{models.map((m) => <option key={m} value={m}>{m}</option>)}</select>
         <select className={sel} value={status} onChange={(e) => { setStatus(e.target.value); reset(); }}><option value="all">All statuses</option><option value="rented">On rent</option><option value="ready">Ready</option><option value="in_service">In workshop</option><option value="awaiting_parts">Awaiting parts</option></select>
         <select className={sel} value={gate} onChange={(e) => { setGate(e.target.value); reset(); }}><option value="all">All dispatch gates</option><option value="READY">READY</option><option value="CHECK">CHECK</option><option value="HOLD">HOLD</option></select>
         <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-line px-3 py-2 text-[13px]"><input type="checkbox" checked={lemon} onChange={(e) => { setLemon(e.target.checked); reset(); }} className="accent-brand" />Lemon watchlist</label>
@@ -66,7 +69,7 @@ export function FleetTable({ rows, hubs, initialCity = "all", initialQuery = "" 
             <tbody>
               {view.map((r) => (
                 <tr key={r.id}>
-                  <td><Link href={`/scooters/${r.id}`} className="font-medium text-white hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg} · {r.model}{r.lemon && <span className="ml-1.5 text-amber">● lemon</span>}</div></td>
+                  <td><Link href={`/scooters/${r.id}`} className="font-medium text-white hover:text-brand">{r.id}</Link><div className="text-[11px] text-mute">{r.reg} · <span className="whitespace-nowrap">{r.model}</span>{r.lemon && <span className="ml-1.5 text-amber">● lemon</span>}</div></td>
                   <td className="text-[#d6d0c2]">{r.city}<div className="text-[11px] text-mute">{r.area} · {r.hub}</div></td>
                   <td>{r.rider}<div className="text-[11px] text-mute">{r.platform}</div></td>
                   <td><StatusBadge s={r.status} /></td>

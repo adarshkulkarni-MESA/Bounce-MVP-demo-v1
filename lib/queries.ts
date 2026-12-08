@@ -158,7 +158,7 @@ export async function getVehiclePnL() {
     const lostRent = RENT_INR_PER_DAY * PNL_UTIL * downDays;
     const serviceCost = Number(e.cost);
     const contribution = gross * PNL_CONTRIB - serviceCost;
-    return { id: m.s.id, reg: m.s.reg_no, city: m.s.city, area: m.s.area, hub: m.s.hub_name, hubId: m.s.hub_id, lemon: m.lemon, health: m.health,
+    return { id: m.s.id, reg: m.s.reg_no, model: m.s.model, city: m.s.city, area: m.s.area, hub: m.s.hub_name, hubId: m.s.hub_id, lemon: m.lemon, health: m.health,
       jobs: e.pm + e.cor, repeats: e.rep, downDays, revenue: gross, lostRent, serviceCost, contribution };
   });
 }

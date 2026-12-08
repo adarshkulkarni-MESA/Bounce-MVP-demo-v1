@@ -9,7 +9,7 @@
  */
 import { neon } from "@neondatabase/serverless";
 import { readFileSync } from "node:fs";
-import { PARTS, PART_BY_CODE, PARTS_BY_CATEGORY, SYMPTOMS, DIAGNOSES, COMPLAINT_TEXT, LABOR_INR_PER_MIN, CATEGORIES } from "../lib/catalog";
+import { MODELS, PARTS, PART_BY_CODE, PARTS_BY_CATEGORY, SYMPTOMS, DIAGNOSES, COMPLAINT_TEXT, LABOR_INR_PER_MIN, CATEGORIES } from "../lib/catalog";
 
 const sql = neon(process.env.DATABASE_URL!);
 
@@ -129,12 +129,14 @@ function simulateScooter(hub: (typeof HUBS)[number]) {
   const id = `SC-${pad(idN, 4)}`;
   const ageDays = Math.floor(35 + 640 * Math.pow(rnd(), 1.5));
   const commissioned = new Date(TODAY.getTime() - ageDays * DAY);
-  const model = chance(0.7) ? "Infinity E1" : "Infinity E1 Gen-2";
+  const mr = rnd();
+  const mdl = mr < MODELS[0].share ? MODELS[0] : mr < MODELS[0].share + MODELS[1].share ? MODELS[1] : MODELS[2];
+  const model: string = mdl.name;
   const reg = `${REG_PREFIX[hub.city]} ${pad(1000 + Math.floor(rnd() * 8999), 4)}`;
   const area = pick(hub.areas);
   const vin = "BNC" + Array.from({ length: 14 }, () => "0123456789ABCDEFGHJKLMNPRSTUVWXYZ"[Math.floor(rnd() * 33)]).join("");
   const hubMechs = mechOf(hub.id);
-  const kmFactor = 0.8 + rnd() * 0.45; // heavy vs light riders
+  const kmFactor = (0.8 + rnd() * 0.45) * mdl.kmFactor; // heavy vs light riders, scaled by model
 
   let odo = 0;
   const insts = new Map<string, Inst>();

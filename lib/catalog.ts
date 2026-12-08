@@ -39,6 +39,12 @@ export const PARTS: Part[] = RETAIL_PARTS.map((p) => ({ ...p, cost: Math.round((
 export const PART_BY_CODE = Object.fromEntries(PARTS.map((p) => [p.code, p]));
 export const PARTS_BY_CATEGORY = (c: string) => PARTS.filter((p) => p.category === c);
 
+// Three scooter variants by top speed. share = fleet mix, kmFactor = relative daily distance.
+export const MODELS = [
+  { name: "25 km/h", topKmh: 25, share: 0.2, kmFactor: 0.85 },
+  { name: "45 km/h", topKmh: 45, share: 0.5, kmFactor: 1.0 },
+  { name: "65 km/h", topKmh: 65, share: 0.3, kmFactor: 1.2 },
+] as const;
 export const LABOR_INR_PER_MIN = 2.4;
 export const RENT_INR_PER_DAY = 260; // Bounce Daily public pricing ~INR 230-285/day
 export const AVG_KM_PER_DAY = 80;

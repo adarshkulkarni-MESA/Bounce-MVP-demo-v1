@@ -25,6 +25,8 @@ body {
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }
+body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; background: url(/bounce-watermark.png) 0 0 / 380px 380px; }
+.app-root { position: relative; z-index: 1; }
 ::selection { background: rgba(255, 214, 10, 0.3); }
 * { scrollbar-width: thin; scrollbar-color: #2e2a22 transparent; }
 
@@ -71,6 +73,7 @@ table.bx tbody tr { transition: background .15s; }
 table.bx tbody tr:hover { background: rgba(255,214,10,.05); }
 
 @media print {
+  body::before { display: none !important; }
   html, body { background: #fff !important; color: #111 !important; }
   .no-print { display: none !important; }
   .glass { background: #fff !important; border: 1px solid #ddd !important; color: #111 !important; backdrop-filter: none !important; }

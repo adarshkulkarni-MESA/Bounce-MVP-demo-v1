@@ -4,7 +4,7 @@ Concept demo for the Mesa BSL case *"Bounce: Scaling to 50,000 Scooters with Loy
 One lifetime **health card per scooter**, filled by an **AI service-log agent** from the mechanic's note,
 with a reliability model that predicts the next failure — plus the leadership, workshop, parts and rider views around it.
 
-> **Synthetic data.** 200 invented scooters, 9 hubs in 4 cities (Bengaluru, Mumbai, Hyderabad, Delhi), ~2 years of invented service history, frozen "demo clock" (7 Dec 2026).
+> **Synthetic data.** 200 invented scooters in three speed variants (25 / 45 / 65 km/h), 9 hubs in 4 cities (Bengaluru, Mumbai, Hyderabad, Delhi), ~2 years of invented service history, frozen "demo clock" (7 Dec 2026).
 > Not affiliated with Bounce. No login (direct link) and public write endpoints — **demo only**.
 
 ## What's inside
