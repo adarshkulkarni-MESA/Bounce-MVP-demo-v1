@@ -22,6 +22,16 @@ const field = "w-full rounded-lg border border-line bg-[#121110] px-3 py-2 text-
 export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScooter[]; mechs: DeskMech[]; initial?: string }) {
   const [sid, setSid] = useState(initial && scooters.some((s) => s.id === initial) ? initial : scooters.find((s) => s.gate !== "READY")?.id ?? scooters[0].id);
   const sc = scooters.find((s) => s.id === sid)!;
+  const byId = useMemo(() => new Map(scooters.map((s) => [s.id, s])), [scooters]);
+  const [q, setQ] = useState(sid);
+  const [open, setOpen] = useState(false);
+  const toId = (v: string) => { const m = v.trim().match(/^(?:sc)?[-\s]?(\d{1,4})$/i); return m ? `SC-${m[1].padStart(4, "0")}` : null; };
+  const matches = useMemo(() => {
+    const t = q.trim().toLowerCase();
+    if (!t || t === sid.toLowerCase()) return scooters.slice(0, 8);
+    const id = toId(t);
+    return scooters.filter((s) => s.id === id || `${s.id} ${s.reg} ${s.rider} ${s.hub}`.toLowerCase().includes(t)).slice(0, 8);
+  }, [q, sid, scooters]); // eslint-disable-line react-hooks/exhaustive-deps
   const hubMechs = mechs.filter((m) => m.hubId === sc.hubId);
   const [mech, setMech] = useState("");
   const [signer, setSigner] = useState("");
@@ -74,8 +84,21 @@ export function ServiceDesk({ scooters, mechs, initial }: { scooters: DeskScoote
       <div className="space-y-4">
         <div className="glass p-5">
           <div className="mb-3 text-[12px] uppercase tracking-[0.14em] text-[#d6d0c2]">1 · Scooter</div>
-          <input list="scooter-list" value={sid} onChange={(e) => scooters.some((s) => s.id === e.target.value.toUpperCase()) && setSid(e.target.value.toUpperCase())} className={field} placeholder="Type SC-0001 … or scan" />
-          <datalist id="scooter-list">{scooters.map((s) => <option key={s.id} value={s.id}>{s.reg} · {s.hub}</option>)}</datalist>
+          <div className="relative">
+            <input value={q} onChange={(e) => { const v = e.target.value; setQ(v); setOpen(true); const id = toId(v); if (id && byId.has(id)) setSid(id); }} onFocus={(e) => { setOpen(true); e.target.select(); }} onBlur={() => setTimeout(() => { setOpen(false); setQ(sid); }, 150)}
+              className={field} placeholder="Search by scooter no. (157), reg no., rider or hub" autoComplete="off" />
+            {open && (
+              <div className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-y-auto rounded-xl border border-white/12 bg-[#100f0c] p-1 shadow-2xl">
+                {matches.length === 0 && <div className="px-3 py-3 text-[12.5px] text-mute">No scooter matches “{q}”. Try 157, SC-0157, a reg no. or a rider’s name.</div>}
+                {matches.map((s) => (
+                  <button key={s.id} type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => { setSid(s.id); setQ(s.id); setOpen(false); }} className={cx("flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-[12.5px] hover:bg-white/[0.06]", s.id === sid && "bg-brand/10")}>
+                    <span className="min-w-0"><b>{s.id}</b> <span className="text-mute">· {s.reg}</span><span className="block truncate text-[11px] text-mute">{s.hub} · {s.rider}</span></span>
+                    <GateBadge g={s.gate} />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <div className="mt-3 flex items-center gap-4 rounded-xl border border-line bg-white/[0.03] p-3">
             <Ring value={sc.health} size={58} stroke={6} />
             <div className="min-w-0 flex-1 text-[12.5px]"><div className="font-medium">{sc.id} · {sc.reg}</div><div className="text-mute">{sc.hub} · {sc.rider} · {sc.odo.toLocaleString("en-IN")} km</div><div className="mt-1 text-mute">Top risk: <b className="text-white">{sc.top}</b> {Math.round(sc.topP * 100)}% · last: {sc.last}</div></div>

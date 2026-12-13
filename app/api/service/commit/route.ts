@@ -5,7 +5,8 @@ import { PART_BY_CODE, LABOR_INR_PER_MIN, CATEGORIES } from "@/lib/catalog";
 import { getNow } from "@/lib/queries";
 
 const Body = z.object({
-  runId: z.number().int().optional(),
+  // the DB returns bigserial ids as strings, so accept "13" as well as 13
+  runId: z.preprocess((v) => (v === null || v === undefined || v === "" ? undefined : Number(v)), z.number().int().optional()),
   scooterId: z.string().regex(/^SC-\d{4}$/),
   mechanicId: z.string().regex(/^M-\d{3}$/),
   signerId: z.string().regex(/^M-\d{3}$/).nullable(),
